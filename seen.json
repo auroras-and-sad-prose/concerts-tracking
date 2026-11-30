@@ -415,7 +415,8 @@
       "program": "Colombian Youth Philharmonic / Andrés Orozco-Estrada: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird"
+        "Stravinsky: The Firebird",
+        "Buitrago Vargas: Cimarrones"
       ],
       "location_tag": "germany",
       "source_url": "https://bachtrack.com/performer/maria-duenas",
@@ -432,7 +433,8 @@
       "program": "Colombian Youth Philharmonic / Andrés Orozco-Estrada: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird: Suite"
+        "Stravinsky: The Firebird: Suite",
+        "Buitrago Vargas: Cimarrones"
       ],
       "location_tag": "germany",
       "source_url": "https://bachtrack.com/performer/maria-duenas",
@@ -516,7 +518,8 @@
       "program": "Andrés Orozco-Estrada, Colombian Youth Philharmonic: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird: Suite"
+        "Stravinsky: The Firebird: Suite",
+        "Buitrago Vargas: Cimarrones"
       ],
       "location_tag": "germany",
       "source_url": "https://bachtrack.com/performer/maria-duenas",
@@ -1279,7 +1282,10 @@
       "venue": "Staatsoper Unter den Linden",
       "program": "Staatskapelle Berlin / Christian Thielemann: Mendelssohn Violin Concerto in D minor",
       "pieces": [
-        "Mendelssohn: Violin Concerto in D minor"
+        "Mendelssohn: Violin Concerto in D minor",
+        "Mendelssohn: Overture, Calm Sea and Prosperous Voyage, Op.27",
+        "Mendelssohn: A Midsummer Night's Dream: Overture, Op.21",
+        "Mendelssohn: Symphony no. 5 in D major, \"Reformation\", Op.107"
       ],
       "location_tag": "berlin",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
@@ -1295,7 +1301,10 @@
       "venue": "Staatsoper Unter den Linden",
       "program": "Staatskapelle Berlin / Christian Thielemann: Mendelssohn Violin Concerto in D minor",
       "pieces": [
-        "Mendelssohn: Violin Concerto in D minor"
+        "Mendelssohn: Violin Concerto in D minor",
+        "Mendelssohn: Overture, Calm Sea and Prosperous Voyage, Op.27",
+        "Mendelssohn: A Midsummer Night's Dream: Overture, Op.21",
+        "Mendelssohn: Symphony no. 5 in D major, \"Reformation\", Op.107"
       ],
       "location_tag": "berlin",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
@@ -1311,7 +1320,9 @@
       "venue": "Konzerthaus",
       "program": "Wiener Symphoniker / Petr Popelka: Barber Violin Concerto",
       "pieces": [
-        "Barber: Violin Concerto"
+        "Barber: Violin Concerto",
+        "Mozart: Symphony no. 25 in G minor, K183 (K173dB)",
+        "Dvořák: Symphony no. 8 in G major, Op.88"
       ],
       "location_tag": "europe",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
@@ -1327,7 +1338,9 @@
       "venue": "Konzerthaus",
       "program": "Wiener Symphoniker / Petr Popelka: Barber Violin Concerto",
       "pieces": [
-        "Barber: Violin Concerto"
+        "Barber: Violin Concerto",
+        "Mozart: Symphony no. 25 in G minor, K183 (K173dB)",
+        "Dvořák: Symphony no. 8 in G major, Op.88"
       ],
       "location_tag": "europe",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
@@ -1500,7 +1513,9 @@
       "venue": "Kultur- und Kongresszentrum Liederhalle",
       "program": "Orchestre National de France / Cristian Măcelaru: Saint-Saëns",
       "pieces": [
-        "Saint-Saëns: Violin Concerto No. 3 in B minor, Op. 61"
+        "Saint-Saëns: Violin Concerto No. 3 in B minor, Op. 61",
+        "Berlioz: Béatrice et Bénédict: Overture",
+        "Dvořák: Symphony no. 8 in G major, Op.88"
       ],
       "location_tag": "germany",
       "source_url": "https://www.juliafischer.com/en/events",
@@ -3073,14 +3088,18 @@
       "date": "2026-12-10",
       "city": "Istanbul",
       "country": "Turkey",
-      "venue": null,
+      "venue": "Lütfi Kırdar Asım Kocabıyık Anadolu Oditoryumu",
       "program": "Borusan Istanbul Philharmonic Orchestra: Rachmaninoff Piano Concerto No. 2",
       "pieces": [
-        "Rachmaninoff: Piano Concerto No. 2"
+        "Rachmaninoff: Piano Concerto No. 2",
+        "Weber: Oberon Uvertürü",
+        "Weber: Dansa Davet, op.65",
+        "De Falla: Üç Köşeli Şapka, Süit no.2: Komşuların Dansı",
+        "De Falla: Büyücü Aşkı: Ateş Ayini Dansı"
       ],
       "location_tag": "europe",
       "source_url": "https://ilyunburkev.com/en/portfolio/concerts/",
-      "detail_url": null,
+      "detail_url": "https://mobilet.com/tr/event/acilis-konseri-57141/?utm_source=ilyunburkev.com",
       "first_seen": "2026-09-28"
     },
     {
@@ -3372,7 +3391,9 @@
       "venue": "De Doelen",
       "program": null,
       "pieces": [
-        "Beethoven: Piano Concerto No. 4"
+        "Beethoven: Piano Concerto No. 4",
+        "Rachmaninov: Youth Symphony in D minor",
+        "Sibelius: Symphony no. 5 in E flat major, Op.82"
       ],
       "instruments": null,
       "location_tag": "europe",
@@ -3445,7 +3466,8 @@
       "program": "Colombian Youth Philharmonic / Andrés Orozco-Estrada: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird: Suite"
+        "Stravinsky: The Firebird: Suite",
+        "Buitrago Vargas: Cimarrones"
       ],
       "instruments": null,
       "location_tag": "germany",
@@ -3479,7 +3501,8 @@
       "venue": "Alte Oper",
       "program": null,
       "pieces": [
-        "Lalo: Symphonie espagnole"
+        "Lalo: Symphonie espagnole",
+        "Stravinsky: The Firebird"
       ],
       "instruments": null,
       "location_tag": "germany",
@@ -3497,7 +3520,8 @@
       "program": "Colombian Youth Philharmonic / Andrés Orozco-Estrada: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird: Suite"
+        "Stravinsky: The Firebird: Suite",
+        "Buitrago Vargas: Cimarrones"
       ],
       "instruments": null,
       "location_tag": "europe",
@@ -3515,7 +3539,8 @@
       "program": "Colombian Youth Philharmonic / Andrés Orozco-Estrada: Lalo, Stravinsky",
       "pieces": [
         "Lalo: Symphonie espagnole, Op.21",
-        "Stravinsky: The Firebird: Suite"
+        "Stravinsky: The Firebird: Suite",
+        "Buitrago Vargas: Cimarrones"
       ],
       "instruments": null,
       "location_tag": "europe",
@@ -3551,7 +3576,9 @@
       "venue": "Isarphilharmonie",
       "program": null,
       "pieces": [
-        "Beethoven: Violin Concerto"
+        "Beethoven: Violin Concerto",
+        "Weber: Der Freischütz: Overture",
+        "Tchaikovsky: Symphony no. 4 in F minor, Op.36"
       ],
       "instruments": null,
       "location_tag": "germany",
@@ -3736,7 +3763,8 @@
       "venue": "Festspielhaus Baden-Baden",
       "program": "Mahler Chamber Orchestra / Joanna Mallwitz",
       "pieces": [
-        "Beethoven: Choral Fantasy"
+        "Beethoven: Choral Fantasy",
+        "Mozart: Requiem in D minor, K626"
       ],
       "instruments": null,
       "location_tag": "germany",
