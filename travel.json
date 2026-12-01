@@ -149,6 +149,22 @@
       }
     },
     {
+      "city": "Bonn",
+      "station": { "name": "Bonn Hbf", "eva": "8000044" },
+      "train": {
+        "query": "Bonn, Germany",
+        "minutes": 360,
+        "route": "Train via Wuppertal",
+        "carriers": ["Deutsche Bahn Intercity (DB IC)"],
+        "others": [
+          { "name": "Fly to Cologne Bonn Airport", "minutes": 201, "carriers": ["Eurowings"] },
+          { "name": "Bus", "minutes": 634, "carriers": ["FlixBus"] },
+          { "name": "Drive", "minutes": 301, "carriers": [] }
+        ],
+        "checked": "2026-12-01"
+      }
+    },
+    {
       "city": "Bordeaux",
       "train": {
         "query": "Bordeaux, France",

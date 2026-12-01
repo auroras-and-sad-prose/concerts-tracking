@@ -4397,6 +4397,24 @@
       "source_url": "https://helenegrimaud.com/calendar/",
       "detail_url": "https://helenegrimaud.com/event/neuvecelle/",
       "first_seen": "2026-11-12"
+    },
+    {
+      "id": "duenas|2027-09-10|bonn",
+      "artist": "María Dueñas",
+      "date": "2027-09-10",
+      "city": "Bonn",
+      "country": "Germany",
+      "venue": "Beethovenhalle",
+      "program": null,
+      "pieces": [
+        "Beethoven: Violin Concerto",
+        "Schumann: Fantasiestücke"
+      ],
+      "instruments": null,
+      "location_tag": "germany",
+      "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
+      "detail_url": null,
+      "first_seen": "2026-12-01"
     }
   ]
 }
