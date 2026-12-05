@@ -4415,6 +4415,48 @@
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
       "detail_url": null,
       "first_seen": "2026-12-01"
+    },
+    {
+      "id": "fischer|2027-05-27|zurich",
+      "artist": "Julia Fischer",
+      "date": "2027-05-27",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "venue": "Tonhalle: Grosser Saal",
+      "program": "Tonhalle-Orchester Zürich / Cristian Măcelaru",
+      "pieces": [
+        "Ammann: Le réseau des reprises",
+        "Khachaturian: Violin Concerto in D minor, Op. 46",
+        "Brahms: Symphony no. 3 in F major, Op.90"
+      ],
+      "location_tag": "europe",
+      "source_url": "https://bachtrack.com/search-events/performer=julia-fischer",
+      "detail_url": "https://bachtrack.com/concert-event/cristian-macelaru-julia-fischer-tonhalle-orchester-zurich-tonhalle-grosser-saal-27-may-2027/453156",
+      "instruments": [
+        "violin"
+      ],
+      "first_seen": "2026-12-05"
+    },
+    {
+      "id": "fischer|2027-05-28|zurich",
+      "artist": "Julia Fischer",
+      "date": "2027-05-28",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "venue": "Tonhalle: Grosser Saal",
+      "program": "Tonhalle-Orchester Zürich / Cristian Măcelaru",
+      "pieces": [
+        "Ammann: Le réseau des reprises",
+        "Khachaturian: Violin Concerto in D minor, Op. 46",
+        "Brahms: Symphony no. 3 in F major, Op.90"
+      ],
+      "location_tag": "europe",
+      "source_url": "https://bachtrack.com/search-events/performer=julia-fischer",
+      "detail_url": "https://bachtrack.com/concert-event/cristian-macelaru-julia-fischer-tonhalle-orchester-zurich-tonhalle-grosser-saal-27-may-2027/453156",
+      "instruments": [
+        "violin"
+      ],
+      "first_seen": "2026-12-05"
     }
   ]
 }
