@@ -21,3 +21,5 @@ To take a new set, serve the repo root over HTTP (the page fetches `seen.json`,
 `tests/smoke.test.mjs` has a `startServer` that does this) and screenshot the
 page at 900px wide in each colour scheme. Keep them at 1× rather than 2×: these
 are for reading, and the repo carries them forever.
+
+<!-- Insignificant test change: not for merge. -->
