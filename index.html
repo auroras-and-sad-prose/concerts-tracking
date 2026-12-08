@@ -679,11 +679,14 @@
   .planner-compare-panel {
     --panel: #f1ede6;
     display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2.3fr);
-    gap: clamp(1rem, 2.6vw, 2rem); padding: clamp(1rem, 2.6vw, 1.8rem);
+    grid-template-areas: "artist dates" "works dates"; grid-template-rows: auto 1fr;
+    gap: .9rem clamp(1rem, 2.6vw, 2rem); padding: clamp(1rem, 2.6vw, 1.8rem);
     background: var(--panel); border-radius: 0 0 10px 10px; border-top: 3px solid var(--accent);
     box-shadow: 0 18px 40px -30px #1d1d1f80; overflow-wrap: anywhere;
   }
-  .planner-compare-work h3 { margin: 0 0 .9rem; font: 400 clamp(1.5rem, 2.5vw, 1.95rem)/1.1 var(--serif); }
+  .planner-compare-artist { grid-area: artist; margin: 0; font: 400 clamp(1.5rem, 2.5vw, 1.95rem)/1.1 var(--serif); }
+  .planner-compare-dates { grid-area: dates; }
+  .planner-compare-work { grid-area: works; align-self: start; }
   .planner-compare-work ul {
     margin: 0; padding: .85rem 0 0; list-style: none; display: grid; gap: .75rem;
     border-top: 1px solid var(--border-strong);
@@ -727,15 +730,16 @@
   .planner-ticket .links a { font-size: .75rem; font-weight: 600; color: var(--accent); text-underline-offset: .15em; }
   .planner-ticket .links .secondary { color: var(--muted); }
   .planner-more-dates { margin-top: .7rem; }
-  .planner-more-dates summary {
+  .planner-more-dates summary, .planner-compare-work summary {
     display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none;
     color: var(--accent); padding: .45rem .9rem; font-size: .78rem; font-weight: 700;
     border: 1px solid var(--accent); border-radius: 999px; background: var(--card-bg);
   }
-  .planner-more-dates summary::-webkit-details-marker { display: none; }
-  .planner-more-dates summary::before { content: "+"; font-size: 1rem; line-height: 1; }
-  .planner-more-dates[open] summary::before { content: "−"; }
-  .planner-more-dates summary:hover { background: var(--accent-soft); }
+  .planner-more-dates summary::-webkit-details-marker, .planner-compare-work summary::-webkit-details-marker { display: none; }
+  .planner-more-dates summary::before, .planner-compare-work summary::before { content: "+"; font-size: 1rem; line-height: 1; }
+  .planner-more-dates[open] summary::before, .planner-compare-work[open] summary::before { content: "−"; }
+  .planner-more-dates summary:hover, .planner-compare-work summary:hover { background: var(--accent-soft); }
+  .planner-compare-work summary { display: none; }
   .planner-more-dates[open] .planner-compare-tickets { margin-top: .7rem; }
   .planner-compare-link {
     display: inline-flex; align-items: center; gap: .35rem; margin: .25rem 0 .1rem; padding: .2rem .65rem .2rem .55rem;
@@ -871,9 +875,12 @@
       background-image: linear-gradient(90deg, #161514f0 2%, #161514b3 56%, #16151455 100%), url("assets/concert-planner-hall.webp");
     }
     .planner-comparison { scroll-margin-top: 1rem; }
-    .planner-compare-panel { grid-template-columns: minmax(0, 1fr); }
+    .planner-compare-panel {
+      grid-template-columns: minmax(0, 1fr); grid-template-areas: "artist" "dates" "works"; grid-template-rows: auto;
+    }
     .planner-compare-header select { width: 100%; }
-    .planner-compare-work ul { gap: .55rem; }
+    .planner-compare-work summary { display: inline-flex; }
+    .planner-compare-work ul { margin-top: .7rem; gap: .55rem; }
     .planner-compare-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .planner-ticket { padding: .7rem .7rem .65rem; }
     .planner-ticket .planner-journey::before { left: calc(-.7rem - 9px); }
@@ -1849,7 +1856,9 @@ function countLabel(n) {
 const plannerBerlin = document.getElementById("plannerBerlin");
 const plannerTrainLimit = document.getElementById("plannerTrainLimit");
 const plannerComparison = document.getElementById("plannerComparison");
+const plannerComparePanel = document.getElementById("plannerComparePanel");
 const plannerProgrammePicker = document.getElementById("plannerProgrammePicker");
+const plannerMobile = window.matchMedia("(max-width: 700px)");
 let plannerProgrammes = [];
 const plannerConcertGroups = new Map();
 const searchBox = document.getElementById("searchBox");
@@ -1902,9 +1911,13 @@ function renderPlannerComparison() {
   const tickets = rows.slice(0, 3).map(plannerTicketHTML).join("");
   const more = rows.length > 3 ? `<details class="planner-more-dates"><summary>Show ${rows.length - 3} more ${rows.length === 4 ? "date" : "dates"}</summary>
     <div class="planner-compare-tickets">${rows.slice(3).map(plannerTicketHTML).join("")}</div></details>` : "";
-  document.getElementById("plannerComparePanel").innerHTML = `
-    <div class="planner-compare-work"><h3>${escapeHTML(first.artist)}</h3><ul aria-label="Listed works">${works}</ul></div>
-    <div><p class="planner-dates-count">${rows.length} dates · ${new Set(rows.map(c => c.city)).size} ${new Set(rows.map(c => c.city)).size === 1 ? "city" : "cities"}</p><div class="planner-compare-tickets">${tickets}</div>${more}</div>`;
+  plannerComparePanel.innerHTML = `
+    <h3 class="planner-compare-artist">${escapeHTML(first.artist)}</h3>
+    <div class="planner-compare-dates"><p class="planner-dates-count">${rows.length} dates · ${new Set(rows.map(c => c.city)).size} ${new Set(rows.map(c => c.city)).size === 1 ? "city" : "cities"}</p><div class="planner-compare-tickets">${tickets}</div>${more}</div>
+    <details class="planner-compare-work"${plannerMobile.matches ? "" : " open"}>
+      <summary>Listed works</summary>
+      <ul aria-label="Listed works">${works}</ul>
+    </details>`;
 }
 
 // Set like a printed programme: the composer above the work, when the listing
@@ -2275,6 +2288,10 @@ plannerTrainLimit.addEventListener("change", () => {
   render();
 });
 plannerProgrammePicker.addEventListener("change", renderPlannerComparison);
+plannerMobile.addEventListener("change", ({ matches }) => {
+  const works = plannerComparePanel.querySelector(".planner-compare-work");
+  if (works) works.open = !matches;
+});
 document.getElementById("main").addEventListener("click", e => {
   const link = e.target.closest("[data-planner-compare]");
   if (!link) return;

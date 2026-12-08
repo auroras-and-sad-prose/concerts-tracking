@@ -728,6 +728,22 @@ describe("the concert page", () => {
     assert.equal(await comparison.getByRole("heading", { name: "Julia Fischer" }).isVisible(), true);
     assert.match(await comparison.locator(".planner-compare-work .favorite").innerText(), /Brahms/);
     assert.deepEqual(await comparison.locator(".planner-ticket h4:visible").allTextContents(), ["Berlin", "Dresden", "Hamburg"]);
+
+    const works = comparison.locator(".planner-compare-work ul");
+    const worksToggle = comparison.locator(".planner-compare-work summary");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await works.waitFor({ state: "hidden" });
+    const firstTicket = await comparison.locator(".planner-ticket").first().boundingBox();
+    const toggle = await worksToggle.boundingBox();
+    assert.ok(firstTicket && toggle && firstTicket.y < toggle.y);
+    await worksToggle.press("Enter");
+    await works.waitFor({ state: "visible" });
+    await worksToggle.press("Enter");
+    await works.waitFor({ state: "hidden" });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await works.waitFor({ state: "visible" });
+    assert.equal(await worksToggle.isVisible(), false);
+
     await comparison.getByText("Show 1 more date").click();
     assert.deepEqual(await comparison.locator(".planner-ticket h4:visible").allTextContents(), ["Berlin", "Dresden", "Hamburg", "Leipzig"]);
 
