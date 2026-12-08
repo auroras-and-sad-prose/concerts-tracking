@@ -740,6 +740,8 @@
   .planner-more-dates[open] summary::before, .planner-compare-work[open] summary::before { content: "−"; }
   .planner-more-dates summary:hover, .planner-compare-work summary:hover { background: var(--accent-soft); }
   .planner-compare-work summary { display: none; }
+  .planner-compare-work summary .planner-works-count { color: var(--muted); font-weight: 600; }
+  .planner-compare-work summary .planner-works-favorite { color: var(--fav); }
   .planner-more-dates[open] .planner-compare-tickets { margin-top: .7rem; }
   .planner-compare-link {
     display: inline-flex; align-items: center; gap: .35rem; margin: .25rem 0 .1rem; padding: .2rem .65rem .2rem .55rem;
@@ -1915,9 +1917,17 @@ function renderPlannerComparison() {
     <h3 class="planner-compare-artist">${escapeHTML(first.artist)}</h3>
     <div class="planner-compare-dates"><p class="planner-dates-count">${rows.length} dates · ${new Set(rows.map(c => c.city)).size} ${new Set(rows.map(c => c.city)).size === 1 ? "city" : "cities"}</p><div class="planner-compare-tickets">${tickets}</div>${more}</div>
     <details class="planner-compare-work"${plannerMobile.matches ? "" : " open"}>
-      <summary>Listed works</summary>
+      <summary>Listed works${worksSummaryHTML(first.pieces.length, favorites.size)}</summary>
       <ul aria-label="Listed works">${works}</ul>
     </details>`;
+}
+
+// On a phone the works start folded away, so the button says what is behind
+// it, and above all whether one of them is a favorite: that is what makes a
+// programme worth the trip, and it should not take a tap to find out.
+function worksSummaryHTML(works, favorites) {
+  const fav = favorites ? ` <span class="planner-works-favorite">· <span aria-hidden="true">★</span> ${favorites} ${favorites === 1 ? "favorite" : "favorites"}</span>` : "";
+  return ` <span class="planner-works-count">· ${works}</span>${fav}`;
 }
 
 // Set like a printed programme: the composer above the work, when the listing

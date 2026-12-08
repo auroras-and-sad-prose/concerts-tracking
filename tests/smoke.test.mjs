@@ -733,6 +733,8 @@ describe("the concert page", () => {
     const worksToggle = comparison.locator(".planner-compare-work summary");
     await page.setViewportSize({ width: 390, height: 844 });
     await works.waitFor({ state: "hidden" });
+    // Folded away, the works still announce the favorite among them.
+    assert.match(await worksToggle.innerText(), /^Listed works\s+·\s+2\s+·\s+★\s+1 favorite$/);
     const firstTicket = await comparison.locator(".planner-ticket").first().boundingBox();
     const toggle = await worksToggle.boundingBox();
     assert.ok(firstTicket && toggle && firstTicket.y < toggle.y);
