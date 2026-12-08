@@ -319,6 +319,21 @@ describe("the concert page", () => {
     await page.close();
   });
 
+  test("Classic features an upcoming favorite and follows the current filters", async () => {
+    const { page, errors } = await open({});
+    const feature = page.locator("#classicFeature");
+    assert.match(await feature.locator("h2").innerText(), /Brahms Violin Concerto/);
+    assert.match(await feature.innerText(), /Philharmonie/);
+    await page.selectOption("#artistFilter", "Olga Scheps");
+    assert.equal(await feature.isHidden(), true);
+    await page.click("#clearFilters");
+    assert.equal(await feature.isVisible(), true);
+    await page.selectOption("#themePicker", "poster");
+    assert.equal(await feature.isHidden(), true);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
   test("filters by favorite work", async () => {
     const { page, errors } = await open({});
 
