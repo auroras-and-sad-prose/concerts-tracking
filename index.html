@@ -285,10 +285,8 @@
 
   /* =====================================================================
      Themes. "classic" is everything above and stays the default, dark mode
-     included. The six below are light-only designs, picked from the theme
-     control and remembered per browser. Each one is scoped to
-     :root[data-theme="…"], and none of them changes what the page shows —
-     only how it is laid out and set.
+     included. The other designs are picked from the theme control and
+     remembered per browser. Each one is scoped to [data-theme="…"].
      ===================================================================== */
 
   /* Pieces of markup only some themes use: hidden until a theme asks. */
@@ -298,8 +296,7 @@
   /* Clicking a dot on the lanes timeline scrolls to its card and flashes it. */
   .card.highlight { outline: 3px solid var(--fav); outline-offset: 3px; }
 
-  /* Light base shared by every non-classic theme, so the dark palette above
-     never leaks into one. Each theme then overrides what it needs. */
+  /* Light base for the original six alternate themes. */
   :root:is([data-theme="swiss"], [data-theme="poster"], [data-theme="calendar"], [data-theme="tickets"], [data-theme="lanes"], [data-theme="listings"]) {
     color-scheme: light;
     --bg: #f5f7fa; --card-bg: #ffffff; --text: #151b26; --muted: #667085; --faint: #98a1b3;
@@ -609,6 +606,112 @@
   [data-theme="listings"] .card.listing.flagged { border-left: 0; }
   @media (max-width: 900px) { [data-theme="listings"] .group-body { column-count: 2; } }
   @media (max-width: 560px) { [data-theme="listings"] .group-body { column-count: 1; } }
+
+  /* ---------- 7. Concert Planner ---------- */
+  :root[data-theme="planner"] {
+    color-scheme: light;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --bg: #f9f5ee; --card-bg: #fffaf3; --text: #2b2023; --muted: #62534f; --faint: #71635b;
+    --border: #dfd3c4; --border-strong: #ad9688; --accent: #773049; --accent-soft: #f4e3e8;
+    --on-accent: #fffaf3; --chip-bg: #ede4d8; --alert: #a3282d; --alert-soft: #fbe9e9;
+    --fav: #794d15; --fav-soft: #f5e8cf; --new: #256141; --new-soft: #e4eee2;
+    --planner-width: 70rem;
+    --planner-gutter: clamp(1rem, 4vw, 2rem);
+  }
+  [data-theme="planner"] header {
+    max-width: none;
+    padding: 1.65rem max(var(--planner-gutter), (100% - var(--planner-width)) / 2 + var(--planner-gutter)) 1.4rem;
+    background: #33232c;
+    color: #fffaf3;
+    border-bottom: 3px solid #ba8c59;
+  }
+  [data-theme="planner"] .eyebrow { color: #e8c99e; margin-bottom: .35rem; }
+  [data-theme="planner"] h1 { font-size: clamp(2.85rem, 6vw, 4.65rem); font-weight: 400; }
+  [data-theme="planner"] .subtitle { color: #e9d8d1; margin-top: .35rem; }
+  [data-theme="planner"] .controls, [data-theme="planner"] main, [data-theme="planner"] footer {
+    max-width: var(--planner-width);
+    padding-inline: var(--planner-gutter);
+  }
+  [data-theme="planner"] .controls-wrap { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-theme="planner"] .controls { gap: .45rem .55rem; }
+  [data-theme="planner"] .controls select, [data-theme="planner"] .controls input {
+    min-height: 2.45rem; max-width: 100%; border-color: var(--border-strong); border-radius: 4px;
+  }
+  [data-theme="planner"] .controls #favoriteFilter { max-width: min(100%, 12rem); }
+  [data-theme="planner"] .controls input[type="search"] { flex-basis: 9rem; min-width: 9rem; }
+  .planner-controls:not([hidden]) {
+    display: flex; flex: 1 0 100%; align-items: center; flex-wrap: wrap; gap: .45rem .55rem;
+    margin-top: .15rem; padding-top: .55rem; border-top: 1px solid var(--border);
+  }
+  .planner-origin { font-size: .79rem; font-weight: 700; color: var(--muted); margin-right: .25rem; }
+  .planner-controls button {
+    min-height: 2.45rem; padding: .45rem .75rem; border: 1px solid var(--accent); border-radius: 4px;
+    color: var(--accent); background: transparent; font: 600 .85rem var(--sans); cursor: pointer;
+  }
+  .planner-controls button:hover { background: var(--accent-soft); }
+  .planner-controls button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  [data-theme="planner"] .month-heading, [data-theme="planner"] .group:first-child .month-heading {
+    margin: 1.75rem 0 0; padding-bottom: .4rem; border-bottom: 2px solid var(--text);
+    font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.55rem); line-height: 1;
+  }
+  [data-theme="planner"] .group:first-child .month-heading { margin-top: 1rem; }
+  .card.planner-card {
+    display: grid; grid-template-columns: 4.35rem minmax(0, 1fr) minmax(10rem, 14rem);
+    align-items: start; gap: .3rem 1.2rem; margin: 0; padding: .85rem .6rem;
+    border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+    background: transparent; box-shadow: none;
+    overflow-wrap: anywhere;
+  }
+  .card.planner-card:hover { border-color: var(--border); box-shadow: none; transform: none; }
+  .planner-date { display: grid; justify-items: center; gap: .1rem; padding-top: .1rem; }
+  .planner-date strong { color: var(--accent); font: 400 2.55rem/.95 var(--serif); font-variant-numeric: lining-nums; }
+  .planner-date span { color: var(--muted); font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .planner-card .artist { font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.05rem); line-height: 1; }
+  .planner-card .place { margin-top: .25rem; }
+  .planner-card .status-line { max-width: none; }
+  .planner-favorites {
+    color: var(--fav); list-style: none; padding: 0; margin: .4rem 0 0;
+    font-size: .82rem; font-weight: 600;
+  }
+  .planner-favorites li { display: flex; gap: .35rem; }
+  .planner-journey {
+    border-left: 1px solid var(--border-strong); padding-left: .9rem;
+    font-size: .79rem; line-height: 1.45; color: var(--muted);
+    display: grid; justify-items: start; gap: .12rem;
+  }
+  .planner-journey .time, .planner-journey .local { color: var(--text); font-weight: 700; }
+  .planner-journey .dticket, .planner-journey a { color: var(--accent); }
+  .planner-journey a { text-underline-offset: .15em; }
+  .planner-programme { grid-column: 2; }
+  .planner-programme summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: .8rem; font-weight: 600; padding-block: .3rem; }
+  .planner-programme summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+  .planner-programme .repertoire-label { display: none; }
+  .planner-programme .repertoire-list { display: grid; justify-items: start; gap: .2rem; }
+  .planner-programme .piece:not(.favorite) { color: var(--text); background: var(--chip-bg); }
+  .planner-card .links {
+    grid-column: 3; align-self: start; flex-direction: row; align-items: center;
+    flex-wrap: wrap; justify-content: flex-start; gap: .15rem .75rem; padding-left: .9rem;
+  }
+  .planner-card a.link { padding: .32rem 0; text-decoration: underline; text-underline-offset: .15em; }
+  .planner-card a.link:hover { background: none; color: var(--text); }
+  @media (max-width: 700px) {
+    [data-theme="planner"] .controls-wrap { position: static; }
+    [data-theme="planner"] .controls { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    [data-theme="planner"] .controls > select, [data-theme="planner"] .controls > input[type="search"] {
+      width: 100%; min-width: 0; max-width: none;
+    }
+    [data-theme="planner"] .controls #themePicker { font-size: .79rem; padding-left: .55rem; padding-right: 1.5rem; }
+    .planner-controls { grid-column: 1 / -1; }
+    .card.planner-card { grid-template-columns: 2.7rem minmax(0, 1fr); column-gap: .75rem; padding-inline: .1rem; }
+    .planner-date { grid-column: 1; grid-row: 1 / span 4; }
+    .planner-date strong { font-size: 2.25rem; }
+    .planner-journey, .planner-programme, .planner-card .links { grid-column: 2; padding-left: 0; }
+    .planner-journey { border: 0; }
+    .planner-programme summary, .planner-card a.link, .planner-journey a {
+      display: block; min-height: 2rem; padding-block: .4rem;
+    }
+    .planner-programme summary { display: list-item; }
+  }
 </style>
 </head>
 <body>
@@ -627,6 +730,17 @@
     <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
     <input type="search" id="searchBox" placeholder="Search city, venue, programme…" aria-label="Search concerts">
     <select id="themePicker" aria-label="Page theme"></select>
+    <div class="planner-controls" id="plannerControls" role="group" aria-label="Travel from Berlin" hidden>
+      <span class="planner-origin">From Berlin</span>
+      <button id="plannerBerlin" type="button" aria-pressed="false">In Berlin</button>
+      <select id="plannerTrainLimit" aria-label="Maximum train-based travel time from Berlin">
+        <option value="">Any train time</option>
+        <option value="120">Up to 2h</option>
+        <option value="240">Up to 4h</option>
+        <option value="360">Up to 6h</option>
+        <option value="480">Up to 8h</option>
+      </select>
+    </div>
   </div>
 </div>
 
@@ -849,8 +963,12 @@ function travelOf(concert) {
 
 // Rounded to five minutes and marked approximate: it is one route's typical
 // duration, not a timetable, and minute precision would claim otherwise.
+function roundedTravelMinutes(minutes) {
+  return Math.max(5, Math.round(minutes / 5) * 5);
+}
+
 function formatDuration(minutes) {
-  const m = Math.max(5, Math.round(minutes / 5) * 5);
+  const m = roundedTravelMinutes(minutes);
   const h = Math.floor(m / 60);
   const rest = m % 60;
   if (h === 0) return `${rest} min`;
@@ -1271,11 +1389,9 @@ function locationTagHTML(tag) {
 
 // ---------- Themes ----------
 //
-// Seven looks for the same data. "classic" is the page as it always was and
-// stays the default; the others are light-only designs that restyle the same
-// markup through :root[data-theme="…"] rules, and two of them add an overview
-// above the list (a year calendar, a timeline per artist). None of them
-// changes what is shown: same rows, same filters, same favorite matching.
+// Looks for the same data. Classic stays the default; the alternatives use
+// light palettes. Calendar and Lanes add overviews, and Concert Planner
+// adds optional travel filters to the shared controls.
 // The choice is remembered per browser and can be linked with ?theme=<id>.
 const THEMES = [
   { id: "classic", label: "Classic" },
@@ -1285,6 +1401,7 @@ const THEMES = [
   { id: "tickets", label: "Ticket stubs", fonts: "family=IBM+Plex+Mono:wght@400;700&family=Oswald:wght@500;600" },
   { id: "lanes", label: "Artist lanes", fonts: "family=Sora:wght@400;600", view: "lanes" },
   { id: "listings", label: "Magazine listings", fonts: "family=Libre+Franklin:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600", groupBy: "place" },
+  { id: "planner", label: "Concert Planner", fonts: "family=Instrument+Serif" },
 ];
 const THEME_KEY = "concert-watch-theme";
 let theme = THEMES[0];
@@ -1321,6 +1438,9 @@ function applyTheme(id, { save = false } = {}) {
   theme = themeById(id) || THEMES[0];
   document.documentElement.dataset.theme = theme.id;
   document.getElementById("themePicker").value = theme.id;
+  const planner = theme.id === "planner";
+  document.getElementById("plannerControls").hidden = !planner;
+  searchBox.placeholder = planner ? "Search concerts…" : defaultSearchPlaceholder;
   loadThemeFonts(theme);
   calendarSelection = null;
   if (save) {
@@ -1527,14 +1647,26 @@ function countLabel(n) {
   return `${n} concert${n === 1 ? "" : "s"}`;
 }
 
+const plannerBerlin = document.getElementById("plannerBerlin");
+const plannerTrainLimit = document.getElementById("plannerTrainLimit");
+const searchBox = document.getElementById("searchBox");
+const defaultSearchPlaceholder = searchBox.placeholder;
+
+function withinPlannerJourney(concert, maxMinutes) {
+  if (concert.location_tag === "berlin") return true;
+  const train = travelOf(concert)?.train;
+  return Boolean(train && roundedTravelMinutes(train.minutes) <= maxMinutes);
+}
+
 function render() {
   const artist = document.getElementById("artistFilter").value;
   const instrument = document.getElementById("instrumentFilter").value;
   const favorite = document.getElementById("favoriteFilter").value;
   const country = document.getElementById("countryFilter").value;
   const onlyNew = document.getElementById("newFilter").value === "new";
-  const search = normalizeTitle(document.getElementById("searchBox").value);
+  const search = normalizeTitle(searchBox.value);
   const today = todayISO();
+  const planner = theme.id === "planner";
 
   let list = allConcerts.filter(c => c.date >= today);
   if (artist) list = list.filter(c => c.artist === artist);
@@ -1544,6 +1676,14 @@ function render() {
   else if (favorite) list = list.filter(c => hitsOf(c).some(h => h.slug === favorite));
   if (country) list = list.filter(c => c.country === country);
   if (onlyNew) list = list.filter(isNew);
+  if (planner) {
+    if (plannerBerlin.getAttribute("aria-pressed") === "true") {
+      list = list.filter(c => c.location_tag === "berlin");
+    } else if (plannerTrainLimit.value) {
+      const maxMinutes = Number(plannerTrainLimit.value);
+      list = list.filter(c => withinPlannerJourney(c, maxMinutes));
+    }
+  }
   if (search) {
     // Each word is looked for on its own, anywhere in the concert, so a search
     // can name an artist and a city in either order: "fischer munich".
@@ -1580,7 +1720,7 @@ function render() {
     return;
   }
 
-  const card = theme.groupBy === "place" ? listingHTML : cardHTML;
+  const card = planner ? plannerCardHTML : theme.groupBy === "place" ? listingHTML : cardHTML;
   main.innerHTML = groupsOf(list)
     .map(g => `<section class="group">${g.heading}<div class="group-body">${g.rows.map(card).join("")}</div></section>`)
     .join("");
@@ -1606,17 +1746,16 @@ function cardClasses(c, extra = "") {
     .filter(Boolean).join(" ");
 }
 
-// One card, shared by every theme but the listings. A few parts — the ticket
-// stub's reach and route, the Swiss month numeral — are always present and
-// only shown by the theme that uses them.
-function cardHTML(c) {
-  const d = new Date(c.date + "T00:00:00");
-  // City leads and is emphasised — it is what you scan for — with venue and
-  // country trailing it.
-  const whereHTML = [
+function concertPlaceHTML(c) {
+  return [
     c.city ? `<span class="city">${escapeHTML(c.city)}</span>` : "",
     ...[c.venue, c.country].filter(Boolean).map(escapeHTML)
   ].filter(Boolean).join('<span class="sep"> · </span>');
+}
+
+// Some themes show extra date and artist markup from the shared card.
+function cardHTML(c) {
+  const d = new Date(c.date + "T00:00:00");
   const linksHTML = linksOf(c);
   const route = c.location_tag === "berlin" ? "Berlin" : `Berlin → ${c.city || ""}`;
   return `
@@ -1630,12 +1769,44 @@ function cardHTML(c) {
         </div>
         <div class="body">
           <div class="topline"><span class="artist">${escapeHTML(c.artist)}</span>${statusTagHTML(c)}${favoriteTagHTML(c)}${newTagHTML(c)}${locationTagHTML(c.location_tag)}${instrumentTagsHTML(c)}</div>
-          <div class="place">${whereHTML}${travelHTML(c)}</div>
+          <div class="place">${concertPlaceHTML(c)}${travelHTML(c)}</div>
           ${statusLineHTML(c)}
           ${c.program ? `<div class="program">${escapeHTML(c.program)}</div>` : ""}
           ${piecesHTML(c.pieces, hitsOf(c))}
         </div>
         ${linksHTML ? `<div class="links">${linksHTML}</div>` : ""}
+      </article>`;
+}
+
+function plannerCardHTML(c) {
+  const d = new Date(c.date + "T00:00:00");
+  const hits = hitsOf(c);
+  const favoritePieces = [...new Set(hits.map(hit => hit.pieceIndex))].map(i =>
+    `<li><span aria-hidden="true">★</span><span>${escapeHTML(c.pieces[i])}</span></li>`).join("");
+  const travel = travelOf(c);
+  const estimateMissing = travel?.train || travel?.noTrain ? "" : '<span>Travel time unavailable</span>';
+  const trip = c.location_tag === "berlin" ? '<span class="local">Local concert</span>' :
+    estimateMissing + travelParts(c).join("");
+  const program = c.program ? `<div class="program">${escapeHTML(c.program)}</div>` : "";
+  const programme = program + piecesHTML(c.pieces, hits);
+  const hasProgrammeDetails = c.program || Array.isArray(c.pieces);
+  const programmeHTML = programme && hasProgrammeDetails ?
+    `<details><summary>Programme</summary>${programme}</details>` : programme;
+  const links = linksOf(c);
+  return `
+      <article class="${cardClasses(c, "planner-card")}" data-id="${escapeHTML(c.id || "")}">
+        <time class="planner-date" datetime="${escapeHTML(c.date)}">
+          <strong>${d.getDate()}</strong><span>${DOW[d.getDay()]}</span>
+        </time>
+        <div class="body">
+          <div class="topline"><span class="artist">${escapeHTML(c.artist)}</span>${statusTagHTML(c)}${newTagHTML(c)}${instrumentTagsHTML(c)}</div>
+          <div class="place">${concertPlaceHTML(c)}</div>
+          ${statusLineHTML(c)}
+          ${favoritePieces ? `<ul class="planner-favorites" aria-label="Favorite works">${favoritePieces}</ul>` : ""}
+        </div>
+        <div class="planner-journey">${trip}</div>
+        ${programmeHTML ? `<div class="planner-programme">${programmeHTML}</div>` : ""}
+        ${links ? `<div class="links">${links}</div>` : ""}
       </article>`;
 }
 
@@ -1797,7 +1968,17 @@ document.getElementById("instrumentFilter").addEventListener("change", render);
 document.getElementById("favoriteFilter").addEventListener("change", render);
 document.getElementById("newFilter").addEventListener("change", render);
 document.getElementById("countryFilter").addEventListener("change", render);
-document.getElementById("searchBox").addEventListener("input", render);
+searchBox.addEventListener("input", render);
+plannerBerlin.addEventListener("click", () => {
+  const active = plannerBerlin.getAttribute("aria-pressed") === "true";
+  plannerBerlin.setAttribute("aria-pressed", String(!active));
+  if (!active) plannerTrainLimit.value = "";
+  render();
+});
+plannerTrainLimit.addEventListener("change", () => {
+  plannerBerlin.setAttribute("aria-pressed", "false");
+  render();
+});
 document.getElementById("themePicker").addEventListener("change", e => {
   applyTheme(e.target.value, { save: true });
   render();

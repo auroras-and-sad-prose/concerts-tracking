@@ -611,7 +611,7 @@ describe("the concert page", () => {
     await page.close();
   });
 
-  // Every theme restyles the same markup, so each must still show every row
+  // Every theme starts with the same concerts, so each must show every row
   // along with what marks one out: the status of a called-off concert and the
   // starred work.
   test("renders the same concerts in every theme", async () => {
@@ -619,7 +619,7 @@ describe("the concert page", () => {
 
     assert.equal(await page.locator("html").getAttribute("data-theme"), "classic");
     const themes = await page.locator("#themePicker option").evaluateAll(opts => opts.map(o => o.value));
-    assert.equal(themes.length, 7);
+    assert.equal(themes.length, 8);
     assert.equal(themes[0], "classic");
 
     for (const theme of themes) {
@@ -632,6 +632,71 @@ describe("the concert page", () => {
       assert.match(await page.locator("#main").innerText(), /5h 30m/, theme);
     }
 
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test("Concert Planner surfaces favorites, journey estimates and links before expanding a programme", async () => {
+    const { page, errors } = await open({}, "?theme=planner");
+    const berlin = page.locator(".planner-card", { hasText: "Philharmonie" });
+    const kempen = page.locator(".planner-card", { hasText: "Kempen" });
+    const vienna = page.locator(".planner-card", { hasText: "Vienna" });
+
+    assert.equal(await berlin.locator("time").getAttribute("datetime"), SOON);
+    assert.match(await berlin.locator(".planner-favorites").innerText(), /Brahms Violin Concerto/);
+    assert.equal(await berlin.locator(".planner-journey").innerText(), "Local concert");
+    assert.equal(await berlin.getByRole("link", { name: /Details/ }).isVisible(), true);
+    assert.equal(await berlin.getByRole("link", { name: /Source/ }).isVisible(), true);
+
+    assert.equal(await berlin.locator(".program").isVisible(), false);
+    await berlin.locator("summary").press("Enter");
+    assert.equal(await berlin.locator(".program").innerText(), "Berliner Philharmoniker");
+    assert.equal(await berlin.locator(".piece.favorite").isVisible(), true);
+
+    assert.match(await kempen.locator(".planner-journey").innerText(), /≈ 5h 30m by train from Berlin/);
+    assert.equal(await kempen.getByRole("link", { name: /Deutschlandticket route/ }).isVisible(), true);
+    assert.equal(await kempen.getByText("Programme not announced").isVisible(), true);
+    assert.equal(await vienna.getByText("Travel time unavailable").isVisible(), true);
+    assert.equal(await vienna.getByText(/cancelled due to illness/).isVisible(), true);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test("Concert Planner journey limits compose with the shared filters and apply only in Planner", async () => {
+    const data = structuredClone(FIXTURE_TRAVEL);
+    // The limit uses the same rounded time as the visible estimate.
+    data.cities[0].train.minutes = 242;
+    data.cities.push({
+      city: "Vienna",
+      no_train: {
+        query: "Vienna, Austria", checked: PAST,
+        routes: [{ name: "Fly", minutes: 180, carriers: ["Austrian Airlines"] }],
+      },
+    });
+    const { page, errors } = await open({ travel: data }, "?theme=planner");
+    const limit = page.getByRole("combobox", { name: /maximum train-based travel time/i });
+    const berlin = page.getByRole("button", { name: "In Berlin" });
+    const cities = () => page.locator(".planner-card .place").allTextContents();
+
+    assert.equal((await cities()).length, 3);
+    assert.equal(await page.getByText(/No train route listed/).isVisible(), true);
+    await limit.selectOption("240");
+    assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany", "Kempen · Germany"]);
+    await page.selectOption("#favoriteFilter", "*");
+    assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany"]);
+    await page.selectOption("#favoriteFilter", "");
+
+    await berlin.click();
+    assert.equal(await berlin.getAttribute("aria-pressed"), "true");
+    assert.equal(await limit.inputValue(), "");
+    assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany"]);
+    await limit.selectOption("120");
+    assert.equal(await berlin.getAttribute("aria-pressed"), "false");
+    assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany"]);
+
+    await page.selectOption("#themePicker", "classic");
+    assert.equal(await limit.isVisible(), false);
+    assert.equal(await page.locator(".card").count(), 3);
     assert.deepEqual(errors, []);
     await page.close();
   });
