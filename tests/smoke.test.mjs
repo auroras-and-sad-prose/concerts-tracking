@@ -28,6 +28,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
 };
 
 // The page fetches seen.json and artists.json relative to itself, so it needs a
@@ -697,6 +698,46 @@ describe("the concert page", () => {
     await page.selectOption("#themePicker", "classic");
     assert.equal(await limit.isVisible(), false);
     assert.equal(await page.locator(".card").count(), 3);
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+
+  test("Concert Planner compares complete programmes by artist and omits changed concerts", async () => {
+    const [mainConcert, otherConcert] = FIXTURE_CONCERTS.concerts;
+    const berlin = { ...mainConcert, pieces: [...mainConcert.pieces, "Schubert: Symphony No. 5"] };
+    const repeat = (city, overrides = {}) => ({
+      ...berlin, id: `fischer|${LATER}|${city}`, date: LATER, city, location_tag: "germany", venue: null,
+      pieces: ["schubert: symphony no 5", "Brahms: Violin Concerto in D major, Op. 77"], ...overrides,
+    });
+    const olga = { ...otherConcert, pieces: ["Chopin: Piano Concerto No. 1"] };
+    const concerts = { concerts: [
+      berlin, repeat("Dresden"), repeat("Hamburg"), repeat("Leipzig"),
+      repeat("Bonn", { status: "cancelled" }), repeat("Cologne", { pieces: mainConcert.pieces }),
+      olga, { ...olga, id: `scheps|${LATER}|hannover`, city: "Hannover" },
+    ] };
+    const { page, errors } = await open({ concerts }, "?theme=planner");
+    const comparison = page.getByRole("region", { name: "Compare performances" });
+    const picker = comparison.getByRole("combobox", { name: "Programme to compare" });
+
+    assert.equal(await comparison.isVisible(), true);
+    assert.equal(await picker.locator("option").count(), 2);
+    assert.equal(await comparison.getByRole("heading", { name: "Julia Fischer" }).isVisible(), true);
+    assert.match(await comparison.locator(".planner-compare-work .favorite").innerText(), /Brahms/);
+    assert.deepEqual(await comparison.locator(".planner-ticket h4:visible").allTextContents(), ["Berlin", "Dresden", "Hamburg"]);
+    await comparison.getByText("Show 1 more date").click();
+    assert.deepEqual(await comparison.locator(".planner-ticket h4:visible").allTextContents(), ["Berlin", "Dresden", "Hamburg", "Leipzig"]);
+
+    // The second programme can be reached from its concert, even with filters set.
+    await page.selectOption("#artistFilter", "Olga Scheps");
+    await page.locator(".planner-card", { hasText: "Hannover" }).getByText(/Compare dates/).click();
+    assert.equal(await comparison.getByRole("heading", { name: "Olga Scheps" }).isVisible(), true);
+    assert.deepEqual(await comparison.locator(".planner-ticket h4").allTextContents(), ["Kempen", "Hannover"]);
+    await picker.selectOption("0");
+    assert.equal(await comparison.getByRole("heading", { name: "Julia Fischer" }).isVisible(), true);
+    assert.equal(await page.locator(".planner-card").count(), 2);
+
+    await page.selectOption("#themePicker", "classic");
+    assert.equal(await comparison.isVisible(), false);
     assert.deepEqual(errors, []);
     await page.close();
   });

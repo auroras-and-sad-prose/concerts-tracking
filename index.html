@@ -618,16 +618,68 @@
     --planner-width: 70rem;
     --planner-gutter: clamp(1rem, 4vw, 2rem);
   }
+  .planner-masthead-link[hidden], .planner-comparison[hidden] { display: none; }
   [data-theme="planner"] header {
-    max-width: none;
-    padding: 1.65rem max(var(--planner-gutter), (100% - var(--planner-width)) / 2 + var(--planner-gutter)) 1.4rem;
-    background: #33232c;
-    color: #fffaf3;
-    border-bottom: 3px solid #ba8c59;
+    position: relative; isolation: isolate; max-width: none;
+    padding: clamp(2.75rem, 6vw, 5.2rem) max(var(--planner-gutter), (100% - var(--planner-width)) / 2 + var(--planner-gutter)) clamp(2.65rem, 5vw, 4.3rem);
+    background: #211619; color: #fffaf3; border-bottom: 2px solid #cda474;
   }
-  [data-theme="planner"] .eyebrow { color: #e8c99e; margin-bottom: .35rem; }
-  [data-theme="planner"] h1 { font-size: clamp(2.85rem, 6vw, 4.65rem); font-weight: 400; }
-  [data-theme="planner"] .subtitle { color: #e9d8d1; margin-top: .35rem; }
+  [data-theme="planner"] header::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 0 25%;
+    background: linear-gradient(90deg, #211619 0%, #21161980 28%, transparent 62%),
+      url("assets/concert-planner-piano.webp") center 57% / cover no-repeat;
+  }
+  [data-theme="planner"] .eyebrow { color: #f0c797; margin-bottom: .9rem; letter-spacing: .16em; }
+  [data-theme="planner"] h1 { font-size: clamp(3.9rem, 8vw + 1rem, 7.65rem); line-height: .8; font-weight: 400; }
+  [data-theme="planner"] h1 span { display: block; }
+  [data-theme="planner"] .subtitle { color: #f1ddd1; margin-top: 1.15rem; }
+  .planner-masthead-link {
+    display: inline-block; margin-top: .7rem; padding-block: .35rem; color: #fff0dd;
+    text-underline-offset: .27em; font-size: .79rem; font-weight: 600;
+  }
+  .planner-masthead-link:focus-visible { outline-color: #f0c797; }
+
+  .planner-comparison {
+    max-width: var(--planner-width); margin: 0 auto; padding: 1.5rem var(--planner-gutter) 1.65rem;
+    scroll-margin-top: 6rem;
+  }
+  .planner-compare-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .6rem 1rem;
+    margin-bottom: .85rem;
+  }
+  .planner-compare-header h2 { margin: 0; font: 400 clamp(2.15rem, 4.5vw, 3.35rem)/1 var(--serif); }
+  .planner-compare-header p { margin: .25rem 0 0; font-size: .8rem; color: var(--muted); }
+  .planner-compare-header select {
+    max-width: min(100%, 22rem); min-height: 2.45rem; padding: .35rem .5rem;
+    border: 1px solid var(--border-strong); border-radius: 4px; background: var(--card-bg);
+    color: var(--text); font: 500 .81rem var(--sans);
+  }
+  .planner-compare-panel {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2.3fr);
+    gap: clamp(.85rem, 2vw, 1.5rem); padding: clamp(.8rem, 2.4vw, 1.55rem);
+    background: #ecdfd1; border-top: 3px solid var(--accent); overflow-wrap: anywhere;
+  }
+  .planner-compare-work h3 { margin: 0 0 .4rem; font: 400 clamp(1.9rem, 3.4vw, 2.7rem)/.98 var(--serif); }
+  .planner-compare-work ul { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+  .planner-compare-work li { font-size: .8rem; line-height: 1.4; color: var(--muted); }
+  .planner-compare-work li.favorite { color: var(--fav); font-weight: 700; }
+  .planner-compare-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem; }
+  .planner-ticket {
+    display: flex; flex-direction: column; min-width: 0; padding: .7rem .75rem; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 3px;
+  }
+  .planner-ticket.local { background: #f3e5e9; border-color: #bb8f9e; }
+  .planner-ticket time { font-size: .7rem; font-weight: 700; color: var(--accent); }
+  .planner-ticket h4 { margin: .27rem 0 .1rem; font: 400 clamp(1.6rem, 3vw, 2.2rem)/1 var(--serif); }
+  .planner-ticket .venue { margin: 0; color: var(--muted); font-size: .73rem; }
+  .planner-ticket .planner-journey { margin-top: .5rem; padding: .45rem 0 0; border: 0; border-top: 1px dashed var(--border-strong); }
+  .planner-ticket .links { display: flex; flex-wrap: wrap; gap: .1rem .7rem; margin-top: auto; padding-top: .45rem; }
+  .planner-ticket .links a { font-size: .75rem; font-weight: 600; color: var(--accent); text-underline-offset: .15em; }
+  .planner-ticket .links .secondary { color: var(--muted); }
+  .planner-more-dates { margin-top: .5rem; }
+  .planner-more-dates summary { cursor: pointer; color: var(--accent); padding-block: .35rem; font-size: .8rem; font-weight: 700; }
+  .planner-compare-link { display: inline-block; margin: .15rem 0; color: var(--accent); font-size: .8rem; font-weight: 600; text-underline-offset: .15em; }
+
   [data-theme="planner"] .controls, [data-theme="planner"] main, [data-theme="planner"] footer {
     max-width: var(--planner-width);
     padding-inline: var(--planner-gutter);
@@ -695,6 +747,17 @@
   .planner-card a.link { padding: .32rem 0; text-decoration: underline; text-underline-offset: .15em; }
   .planner-card a.link:hover { background: none; color: var(--text); }
   @media (max-width: 700px) {
+    [data-theme="planner"] header::before {
+      left: 0; background-position: 58% 55%;
+      background-image: linear-gradient(90deg, #211619ee 2%, #211619a6 56%, #21161944 100%), url("assets/concert-planner-piano.webp");
+    }
+    .planner-comparison { scroll-margin-top: 1rem; }
+    .planner-compare-panel { grid-template-columns: minmax(0, 1fr); }
+    .planner-compare-header select { width: 100%; }
+    .planner-compare-work ul { gap: .25rem; }
+    .planner-compare-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .planner-ticket { padding: .6rem; }
+    .planner-ticket:last-child:nth-child(odd) { grid-column: 1 / -1; }
     [data-theme="planner"] .controls-wrap { position: static; }
     [data-theme="planner"] .controls { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
     [data-theme="planner"] .controls > select, [data-theme="planner"] .controls > input[type="search"] {
@@ -717,11 +780,23 @@
 <body>
 <header>
   <div class="eyebrow">Concert Watch</div>
-  <h1>Upcoming Concerts</h1>
+  <h1>Upcoming <span>Concerts</span></h1>
   <div class="subtitle" id="subtitle">Loading…</div>
+  <a class="planner-masthead-link" id="plannerMastheadLink" href="#concertFilters" hidden>Browse all dates ↓</a>
 </header>
 
-<div class="controls-wrap">
+<section class="planner-comparison" id="plannerComparison" aria-labelledby="plannerCompareHeading" tabindex="-1" hidden>
+  <div class="planner-compare-header">
+    <div>
+      <h2 id="plannerCompareHeading">Compare performances</h2>
+      <p>Same artist and listed works.</p>
+    </div>
+    <select id="plannerProgrammePicker" aria-label="Programme to compare"></select>
+  </div>
+  <div class="planner-compare-panel" id="plannerComparePanel"></div>
+</section>
+
+<div class="controls-wrap" id="concertFilters">
   <div class="controls">
     <select id="artistFilter" aria-label="Filter by artist"><option value="">All artists</option></select>
     <select id="instrumentFilter" hidden aria-label="Filter by instrument"><option value="">All instruments</option></select>
@@ -1440,7 +1515,9 @@ function applyTheme(id, { save = false } = {}) {
   document.getElementById("themePicker").value = theme.id;
   const planner = theme.id === "planner";
   document.getElementById("plannerControls").hidden = !planner;
+  document.getElementById("plannerMastheadLink").hidden = !planner;
   searchBox.placeholder = planner ? "Search concerts…" : defaultSearchPlaceholder;
+  renderPlannerComparison();
   loadThemeFonts(theme);
   calendarSelection = null;
   if (save) {
@@ -1649,8 +1726,83 @@ function countLabel(n) {
 
 const plannerBerlin = document.getElementById("plannerBerlin");
 const plannerTrainLimit = document.getElementById("plannerTrainLimit");
+const plannerComparison = document.getElementById("plannerComparison");
+const plannerProgrammePicker = document.getElementById("plannerProgrammePicker");
+let plannerProgrammes = [];
+const plannerConcertGroups = new Map();
 const searchBox = document.getElementById("searchBox");
 const defaultSearchPlaceholder = searchBox.placeholder;
+
+function indexPlannerProgrammes(concerts) {
+  const upcoming = concerts.filter(c => c.date >= todayISO()).sort((a, b) => a.date.localeCompare(b.date));
+  const byProgramme = new Map();
+  for (const c of upcoming) {
+    if (c.status || !Array.isArray(c.pieces) || !c.pieces.length) continue;
+    const works = c.pieces.map(p => typeof p === "string" ? normalizeTitle(p) : "");
+    if (works.some(p => !p)) continue;
+    // The full set of listed works must agree. Text-only announcements and
+    // rows with a status change never establish another performance.
+    const key = JSON.stringify([c.artist, ...works.sort()]);
+    if (!byProgramme.has(key)) byProgramme.set(key, []);
+    byProgramme.get(key).push(c);
+  }
+  plannerProgrammes = [...byProgramme.values()].filter(rows => rows.length > 1).map(rows => ({
+    rows,
+    local: rows.some(c => c.location_tag === "berlin"),
+    multipleCities: new Set(rows.map(c => c.city)).size > 1,
+  }));
+  // Lead with a comparison that includes a local date and a trip when possible.
+  // Within each category the groups are already ordered by their first date.
+  plannerProgrammes.sort((a, b) => Number(b.multipleCities) - Number(a.multipleCities) || Number(b.local) - Number(a.local));
+  plannerConcertGroups.clear();
+  plannerProgrammePicker.replaceChildren(...plannerProgrammes.map(({ rows }, i) => {
+    rows.forEach(c => plannerConcertGroups.set(c, i));
+    const first = rows[0];
+    const month = MONTH_ABBR[Number(first.date.slice(5, 7)) - 1];
+    const date = `${Number(first.date.slice(8))} ${month}`;
+    const place = first.city || first.country;
+    return new Option([first.artist, date, place].filter(Boolean).join(" · "), String(i));
+  }));
+  renderPlannerComparison();
+}
+
+function renderPlannerComparison() {
+  const group = plannerProgrammes[plannerProgrammePicker.value];
+  plannerComparison.hidden = theme.id !== "planner" || !group;
+  if (plannerComparison.hidden) return;
+  const { rows } = group;
+  const first = rows[0];
+  const favorites = new Set(hitsOf(first).map(hit => hit.pieceIndex));
+  const works = first.pieces.map((piece, i) => favorites.has(i)
+    ? `<li class="favorite"><span role="img" aria-label="Favorite work">★</span> ${escapeHTML(piece)}</li>`
+    : `<li>${escapeHTML(piece)}</li>`).join("");
+  const tickets = rows.slice(0, 3).map(plannerTicketHTML).join("");
+  const more = rows.length > 3 ? `<details class="planner-more-dates"><summary>Show ${rows.length - 3} more ${rows.length === 4 ? "date" : "dates"}</summary>
+    <div class="planner-compare-tickets">${rows.slice(3).map(plannerTicketHTML).join("")}</div></details>` : "";
+  document.getElementById("plannerComparePanel").innerHTML = `
+    <div class="planner-compare-work"><h3>${escapeHTML(first.artist)}</h3><ul aria-label="Listed works">${works}</ul></div>
+    <div><div class="planner-compare-tickets">${tickets}</div>${more}</div>`;
+}
+
+function plannerJourneyHTML(c) {
+  if (c.location_tag === "berlin") return '<span class="local">Local concert</span>';
+  const travel = travelOf(c);
+  const estimateMissing = travel?.train || travel?.noTrain ? "" : '<span>Travel time unavailable</span>';
+  return estimateMissing + travelParts(c).join("");
+}
+
+function plannerTicketHTML(c) {
+  const date = new Date(c.date + "T00:00:00");
+  const when = `${DOW[date.getDay()]}, ${date.getDate()} ${MONTH_ABBR[date.getMonth()]} ${date.getFullYear()}`;
+  const links = linksOf(c);
+  return `<article class="planner-ticket${c.location_tag === "berlin" ? " local" : ""}">
+    <time datetime="${escapeHTML(c.date)}">${when}</time>
+    <h4>${escapeHTML(c.city || c.country || "Venue to be announced")}</h4>
+    ${c.venue ? `<p class="venue">${escapeHTML(c.venue)}</p>` : ""}
+    <div class="planner-journey">${plannerJourneyHTML(c)}</div>
+    ${links ? `<div class="links">${links}</div>` : ""}
+  </article>`;
+}
 
 function withinPlannerJourney(concert, maxMinutes) {
   if (concert.location_tag === "berlin") return true;
@@ -1783,15 +1935,14 @@ function plannerCardHTML(c) {
   const hits = hitsOf(c);
   const favoritePieces = [...new Set(hits.map(hit => hit.pieceIndex))].map(i =>
     `<li><span aria-hidden="true">★</span><span>${escapeHTML(c.pieces[i])}</span></li>`).join("");
-  const travel = travelOf(c);
-  const estimateMissing = travel?.train || travel?.noTrain ? "" : '<span>Travel time unavailable</span>';
-  const trip = c.location_tag === "berlin" ? '<span class="local">Local concert</span>' :
-    estimateMissing + travelParts(c).join("");
   const program = c.program ? `<div class="program">${escapeHTML(c.program)}</div>` : "";
   const programme = program + piecesHTML(c.pieces, hits);
   const hasProgrammeDetails = c.program || Array.isArray(c.pieces);
   const programmeHTML = programme && hasProgrammeDetails ?
     `<details><summary>Programme</summary>${programme}</details>` : programme;
+  const group = plannerConcertGroups.get(c);
+  const compareLink = group === undefined ? "" :
+    `<a class="planner-compare-link" href="#plannerComparison" data-planner-compare="${group}">Compare dates ↑</a>`;
   const links = linksOf(c);
   return `
       <article class="${cardClasses(c, "planner-card")}" data-id="${escapeHTML(c.id || "")}">
@@ -1804,8 +1955,8 @@ function plannerCardHTML(c) {
           ${statusLineHTML(c)}
           ${favoritePieces ? `<ul class="planner-favorites" aria-label="Favorite works">${favoritePieces}</ul>` : ""}
         </div>
-        <div class="planner-journey">${trip}</div>
-        ${programmeHTML ? `<div class="planner-programme">${programmeHTML}</div>` : ""}
+        <div class="planner-journey">${plannerJourneyHTML(c)}</div>
+        ${programmeHTML || compareLink ? `<div class="planner-programme">${programmeHTML}${compareLink}</div>` : ""}
         ${links ? `<div class="links">${links}</div>` : ""}
       </article>`;
 }
@@ -1949,6 +2100,7 @@ async function init() {
     artistOrder = ((artists && artists.artists) || []).map(a => a.name).filter(n => typeof n === "string");
     favorites = parseFavorites((favoritesFile && favoritesFile.favorites) || []);
     indexFavorites(allConcerts);
+    indexPlannerProgrammes(allConcerts);
     indexSearch(allConcerts);
     loadNewSinceLastVisit(allConcerts, todayISO());
     populateFilters(allConcerts);
@@ -1978,6 +2130,14 @@ plannerBerlin.addEventListener("click", () => {
 plannerTrainLimit.addEventListener("change", () => {
   plannerBerlin.setAttribute("aria-pressed", "false");
   render();
+});
+plannerProgrammePicker.addEventListener("change", renderPlannerComparison);
+document.getElementById("main").addEventListener("click", e => {
+  const link = e.target.closest("[data-planner-compare]");
+  if (!link) return;
+  plannerProgrammePicker.value = link.dataset.plannerCompare;
+  renderPlannerComparison();
+  plannerComparison.focus({ preventScroll: true });
 });
 document.getElementById("themePicker").addEventListener("change", e => {
   applyTheme(e.target.value, { save: true });
