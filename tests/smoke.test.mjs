@@ -293,7 +293,7 @@ describe("the concert page", () => {
     const starred = page.locator(".card.favorite");
     assert.equal(await starred.count(), 1);
     assert.match(await starred.innerText(), /Julia Fischer/);
-    assert.match(await starred.locator(".tag.favorite").innerText(), /Favorite/);
+    assert.match(await starred.locator(".tag.favorite").innerText(), /Brahms Violin Concerto/);
 
     // The individual work is marked, not the whole programme.
     assert.equal(await page.locator(".piece.favorite").count(), 1);
@@ -336,7 +336,11 @@ describe("the concert page", () => {
     await page.selectOption("#favoriteFilter", "chopin-ballade-1");
     assert.equal(await page.locator(".card").count(), 0);
 
-    await page.selectOption("#favoriteFilter", "");
+    assert.match(await page.locator("#filterSummary").innerText(), /0 concerts · Chopin/);
+    await page.locator("#clearFilters").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator("#filterState").isHidden(), true);
+    assert.equal(await page.locator("#artistFilter").evaluate(el => el === document.activeElement), true);
     assert.equal(await page.locator(".card").count(), 3);
 
     assert.deepEqual(errors, []);
