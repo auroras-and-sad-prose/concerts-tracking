@@ -655,6 +655,10 @@ describe("the concert page", () => {
     assert.equal(await berlin.locator(".piece.favorite").isVisible(), true);
 
     assert.match(await kempen.locator(".planner-journey").innerText(), /≈ 5h 30m by train from Berlin/);
+    // The journey bar draws the same train time, and only a train time.
+    assert.equal(await kempen.locator(".planner-reach").count(), 1);
+    assert.equal(await berlin.locator(".planner-reach").count(), 0);
+    assert.equal(await vienna.locator(".planner-reach").count(), 0);
     assert.equal(await kempen.getByRole("link", { name: /Deutschlandticket route/ }).isVisible(), true);
     assert.equal(await kempen.getByText("Programme not announced").isVisible(), true);
     assert.equal(await vienna.getByText("Travel time unavailable").isVisible(), true);
@@ -729,7 +733,9 @@ describe("the concert page", () => {
 
     // The second programme can be reached from its concert, even with filters set.
     await page.selectOption("#artistFilter", "Olga Scheps");
-    await page.locator(".planner-card", { hasText: "Hannover" }).getByText(/Compare dates/).click();
+    const hannoverCompare = page.locator(".planner-card", { hasText: "Hannover" }).getByText(/Compare dates/);
+    assert.match(await hannoverCompare.innerText(), /^Compare dates\s+2$/);
+    await hannoverCompare.click();
     assert.equal(await comparison.getByRole("heading", { name: "Olga Scheps" }).isVisible(), true);
     assert.deepEqual(await comparison.locator(".planner-ticket h4").allTextContents(), ["Kempen", "Hannover"]);
     await picker.selectOption("0");

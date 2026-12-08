@@ -619,6 +619,7 @@
     --planner-gutter: clamp(1rem, 4vw, 2rem);
   }
   .planner-masthead-link[hidden], .planner-comparison[hidden] { display: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   [data-theme="planner"] header {
     position: relative; isolation: isolate; max-width: none;
     padding: clamp(2.75rem, 6vw, 5.2rem) max(var(--planner-gutter), (100% - var(--planner-width)) / 2 + var(--planner-gutter)) clamp(2.65rem, 5vw, 4.3rem);
@@ -629,15 +630,22 @@
     background: linear-gradient(90deg, #211619 0%, #21161980 28%, transparent 62%),
       url("assets/concert-planner-piano.webp") center 57% / cover no-repeat;
   }
-  [data-theme="planner"] .eyebrow { color: #f0c797; margin-bottom: .9rem; letter-spacing: .16em; }
-  [data-theme="planner"] h1 { font-size: clamp(3.9rem, 8vw + 1rem, 7.65rem); line-height: .8; font-weight: 400; }
-  [data-theme="planner"] h1 span { display: block; }
-  [data-theme="planner"] .subtitle { color: #f1ddd1; margin-top: 1.15rem; }
-  .planner-masthead-link {
-    display: inline-block; margin-top: .7rem; padding-block: .35rem; color: #fff0dd;
-    text-underline-offset: .27em; font-size: .79rem; font-weight: 600;
+  [data-theme="planner"] .eyebrow {
+    display: flex; align-items: center; gap: .7rem;
+    color: #f0c797; margin-bottom: 1.1rem; letter-spacing: .22em;
   }
-  .planner-masthead-link:focus-visible { outline-color: #f0c797; }
+  [data-theme="planner"] .eyebrow::before { content: ""; width: 2.2rem; height: 1px; background: currentColor; opacity: .8; }
+  [data-theme="planner"] h1 { font-size: clamp(3.9rem, 8vw + 1rem, 7.65rem); line-height: .82; font-weight: 400; letter-spacing: -.01em; }
+  [data-theme="planner"] h1 span { display: block; font-style: italic; color: #f6dcbc; padding-left: .55em; }
+  [data-theme="planner"] .subtitle { color: #f1ddd1; margin-top: 1.4rem; font-size: .9rem; letter-spacing: .01em; }
+  .planner-masthead-link {
+    display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.1rem; padding: .55rem 1rem;
+    color: #fff0dd; text-decoration: none; font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+    border: 1px solid #cda47499; border-radius: 999px; background: #21161966;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .planner-masthead-link:hover { background: #cda474; border-color: #cda474; color: #211619; }
+  .planner-masthead-link:focus-visible { outline: 2px solid #f0c797; outline-offset: 3px; }
 
   .planner-comparison {
     max-width: var(--planner-width); margin: 0 auto; padding: 1.5rem var(--planner-gutter) 1.65rem;
@@ -647,44 +655,104 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .6rem 1rem;
     margin-bottom: .85rem;
   }
+  .planner-kicker {
+    margin: 0 0 .35rem; color: var(--accent); font-size: .68rem; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+  }
   .planner-compare-header h2 { margin: 0; font: 400 clamp(2.15rem, 4.5vw, 3.35rem)/1 var(--serif); }
-  .planner-compare-header p { margin: .25rem 0 0; font-size: .8rem; color: var(--muted); }
+  .planner-compare-header h2 em { color: var(--accent); }
+  .planner-compare-header p:not(.planner-kicker) { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); }
   .planner-compare-header select {
-    max-width: min(100%, 22rem); min-height: 2.45rem; padding: .35rem .5rem;
-    border: 1px solid var(--border-strong); border-radius: 4px; background: var(--card-bg);
-    color: var(--text); font: 500 .81rem var(--sans);
+    max-width: min(100%, 22rem); min-height: 2.45rem; padding: .35rem 2rem .35rem .75rem;
+    border: 1px solid var(--border-strong); border-radius: 999px; background-color: var(--card-bg);
+    color: var(--text); font: 500 .81rem var(--sans); cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23773049' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .85rem center;
   }
+  .planner-compare-header select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .planner-compare-panel {
+    --panel: #efe5d8;
     display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2.3fr);
-    gap: clamp(.85rem, 2vw, 1.5rem); padding: clamp(.8rem, 2.4vw, 1.55rem);
-    background: #ecdfd1; border-top: 3px solid var(--accent); overflow-wrap: anywhere;
+    gap: clamp(1rem, 2.6vw, 2rem); padding: clamp(1rem, 2.6vw, 1.8rem);
+    background: var(--panel); border-radius: 0 0 10px 10px; border-top: 3px solid var(--accent);
+    box-shadow: 0 18px 40px -30px #2b202380; overflow-wrap: anywhere;
   }
-  .planner-compare-work h3 { margin: 0 0 .4rem; font: 400 clamp(1.9rem, 3.4vw, 2.7rem)/.98 var(--serif); }
-  .planner-compare-work ul { margin: .6rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-  .planner-compare-work li { font-size: .8rem; line-height: 1.4; color: var(--muted); }
-  .planner-compare-work li.favorite { color: var(--fav); font-weight: 700; }
-  .planner-compare-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem; }
+  .planner-compare-work h3 { margin: 0 0 .9rem; font: 400 clamp(1.9rem, 3.4vw, 2.7rem)/.98 var(--serif); }
+  .planner-compare-work ul {
+    margin: 0; padding: .85rem 0 0; list-style: none; display: grid; gap: .75rem;
+    border-top: 1px solid var(--border-strong);
+  }
+  .planner-compare-work li { display: grid; gap: .1rem; line-height: 1.3; }
+  .planner-compare-work .composer {
+    color: var(--muted); font-size: .64rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .planner-compare-work .work { font: 400 1.08rem/1.22 var(--serif); color: var(--text); }
+  .planner-compare-work li.favorite .composer, .planner-compare-work li.favorite .work { color: var(--fav); }
+  .planner-compare-work li.favorite .composer::before { content: "★ "; letter-spacing: 0; }
+  .planner-dates-count {
+    margin: 0 0 .55rem; color: var(--muted); font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .planner-compare-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .7rem; }
   .planner-ticket {
-    display: flex; flex-direction: column; min-width: 0; padding: .7rem .75rem; background: var(--card-bg);
-    border: 1px solid var(--border); border-radius: 3px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; min-width: 0; padding: .85rem .9rem .75rem; background: var(--card-bg);
+    border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: 0 1px 0 #2b20230d, 0 10px 22px -18px #2b202366;
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  .planner-ticket.local { background: #f3e5e9; border-color: #bb8f9e; }
-  .planner-ticket time { font-size: .7rem; font-weight: 700; color: var(--accent); }
-  .planner-ticket h4 { margin: .27rem 0 .1rem; font: 400 clamp(1.6rem, 3vw, 2.2rem)/1 var(--serif); }
-  .planner-ticket .venue { margin: 0; color: var(--muted); font-size: .73rem; }
-  .planner-ticket .planner-journey { margin-top: .5rem; padding: .45rem 0 0; border: 0; border-top: 1px dashed var(--border-strong); }
-  .planner-ticket .links { display: flex; flex-wrap: wrap; gap: .1rem .7rem; margin-top: auto; padding-top: .45rem; }
+  .planner-ticket:hover { transform: translateY(-2px); box-shadow: 0 1px 0 #2b20230d, 0 16px 28px -18px #2b202380; }
+  .planner-ticket.local { background: #f7eaee; border-color: #d4b0bc; }
+  .planner-ticket time { font-size: .66rem; font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+  .planner-ticket h4 { margin: .35rem 0 .15rem; font: 400 clamp(1.7rem, 3vw, 2.25rem)/1 var(--serif); }
+  .planner-ticket .venue { margin: 0; color: var(--muted); font-size: .73rem; line-height: 1.35; }
+  /* The tear line of a ticket stub: a dashed rule with a punched notch at each end. */
+  .planner-ticket .planner-journey {
+    position: relative; margin: .8rem 0 0; padding: .7rem 0 0; border: 0;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+  .planner-ticket .planner-journey::before, .planner-ticket .planner-journey::after {
+    content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--panel); box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+  .planner-ticket .planner-journey::before { left: calc(-.9rem - 9px); }
+  .planner-ticket .planner-journey::after { right: calc(-.9rem - 9px); }
+  .planner-ticket .links { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: auto; padding-top: .6rem; }
   .planner-ticket .links a { font-size: .75rem; font-weight: 600; color: var(--accent); text-underline-offset: .15em; }
   .planner-ticket .links .secondary { color: var(--muted); }
-  .planner-more-dates { margin-top: .5rem; }
-  .planner-more-dates summary { cursor: pointer; color: var(--accent); padding-block: .35rem; font-size: .8rem; font-weight: 700; }
-  .planner-compare-link { display: inline-block; margin: .15rem 0; color: var(--accent); font-size: .8rem; font-weight: 600; text-underline-offset: .15em; }
+  .planner-more-dates { margin-top: .7rem; }
+  .planner-more-dates summary {
+    display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none;
+    color: var(--accent); padding: .45rem .9rem; font-size: .78rem; font-weight: 700;
+    border: 1px solid var(--accent); border-radius: 999px; background: var(--card-bg);
+  }
+  .planner-more-dates summary::-webkit-details-marker { display: none; }
+  .planner-more-dates summary::before { content: "+"; font-size: 1rem; line-height: 1; }
+  .planner-more-dates[open] summary::before { content: "−"; }
+  .planner-more-dates summary:hover { background: var(--accent-soft); }
+  .planner-more-dates[open] .planner-compare-tickets { margin-top: .7rem; }
+  .planner-compare-link {
+    display: inline-flex; align-items: center; gap: .35rem; margin: .25rem 0 .1rem; padding: .2rem .65rem .2rem .55rem;
+    color: var(--accent); font-size: .74rem; font-weight: 700; text-decoration: none;
+    border: 1px solid #d4b0bc; border-radius: 999px; background: var(--accent-soft);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .planner-compare-link .count {
+    min-width: 1.25rem; padding: 0 .3rem; border-radius: 999px; text-align: center;
+    background: var(--accent); color: var(--on-accent); font-size: .66rem; line-height: 1.25rem;
+  }
+  .planner-compare-link:hover { background: var(--accent); color: var(--on-accent); }
+  .planner-compare-link:hover .count { background: var(--on-accent); color: var(--accent); }
 
   [data-theme="planner"] .controls, [data-theme="planner"] main, [data-theme="planner"] footer {
     max-width: var(--planner-width);
     padding-inline: var(--planner-gutter);
   }
-  [data-theme="planner"] .controls-wrap { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-theme="planner"] .controls-wrap {
+    background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom-color: var(--border);
+    box-shadow: 0 10px 24px -24px #2b2023;
+  }
   [data-theme="planner"] .controls { gap: .45rem .55rem; }
   [data-theme="planner"] .controls select, [data-theme="planner"] .controls input {
     min-height: 2.45rem; max-width: 100%; border-color: var(--border-strong); border-radius: 4px;
@@ -695,54 +763,100 @@
     display: flex; flex: 1 0 100%; align-items: center; flex-wrap: wrap; gap: .45rem .55rem;
     margin-top: .15rem; padding-top: .55rem; border-top: 1px solid var(--border);
   }
-  .planner-origin { font-size: .79rem; font-weight: 700; color: var(--muted); margin-right: .25rem; }
-  .planner-controls button {
-    min-height: 2.45rem; padding: .45rem .75rem; border: 1px solid var(--accent); border-radius: 4px;
-    color: var(--accent); background: transparent; font: 600 .85rem var(--sans); cursor: pointer;
+  .planner-origin {
+    font-size: .68rem; font-weight: 700; color: var(--muted); margin-right: .35rem;
+    letter-spacing: .16em; text-transform: uppercase;
   }
+  .planner-controls button {
+    min-height: 2.45rem; padding: .45rem .95rem; border: 1px solid var(--accent); border-radius: 999px;
+    color: var(--accent); background: transparent; font: 600 .82rem var(--sans); cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .planner-controls button[aria-pressed="true"]::before { content: "✓ "; }
   .planner-controls button:hover { background: var(--accent-soft); }
   .planner-controls button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
   [data-theme="planner"] .month-heading, [data-theme="planner"] .group:first-child .month-heading {
-    margin: 1.75rem 0 0; padding-bottom: .4rem; border-bottom: 2px solid var(--text);
-    font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.55rem); line-height: 1;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    margin: 2.6rem 0 0; padding-bottom: .5rem; border-bottom: 1px solid var(--text);
+    font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1;
   }
-  [data-theme="planner"] .group:first-child .month-heading { margin-top: 1rem; }
+  [data-theme="planner"] .month-heading .name { font-style: italic; }
+  [data-theme="planner"] .month-heading .count {
+    display: inline; font: 700 .66rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  [data-theme="planner"] .group:first-child .month-heading { margin-top: 1.4rem; }
   .card.planner-card {
     display: grid; grid-template-columns: 4.35rem minmax(0, 1fr) minmax(10rem, 14rem);
-    align-items: start; gap: .3rem 1.2rem; margin: 0; padding: .85rem .6rem;
+    align-items: start; gap: .3rem 1.4rem; margin: 0; padding: 1.1rem .8rem 1rem;
     border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
     background: transparent; box-shadow: none;
-    overflow-wrap: anywhere;
+    overflow-wrap: anywhere; transition: background-color .2s ease;
   }
-  .card.planner-card:hover { border-color: var(--border); box-shadow: none; transform: none; }
-  .planner-date { display: grid; justify-items: center; gap: .1rem; padding-top: .1rem; }
-  .planner-date strong { color: var(--accent); font: 400 2.55rem/.95 var(--serif); font-variant-numeric: lining-nums; }
-  .planner-date span { color: var(--muted); font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
-  .planner-card .artist { font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.05rem); line-height: 1; }
-  .planner-card .place { margin-top: .25rem; }
+  .card.planner-card:hover { border-color: var(--border); background: #fffaf3; box-shadow: none; transform: none; }
+  /* A card with a favorite work carries a gold edge, so it stands out in a scroll. */
+  .card.planner-card.favorite { box-shadow: inset 3px 0 0 #c08a3e; background: linear-gradient(90deg, #f5e8cf80, transparent 45%); }
+  .card.planner-card.favorite:hover { background: linear-gradient(90deg, #f5e8cf, #fffaf3 45%); }
+  .card.planner-card.flagged { opacity: .78; }
+  .card.planner-card.flagged .artist { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--alert); }
+  .planner-date { display: grid; justify-items: center; gap: .2rem; padding-top: .05rem; }
+  .planner-date strong { color: var(--accent); font: 400 2.7rem/.9 var(--serif); font-variant-numeric: lining-nums; }
+  .planner-date span { color: var(--muted); font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+  .planner-card .artist { font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1; letter-spacing: -.005em; }
+  .planner-card .topline { gap: .35rem .6rem; }
+  .planner-card .topline .tag.instrument {
+    padding: 0; border: 0; background: none; box-shadow: none; color: var(--muted);
+    font: italic 400 1rem/1 var(--serif); letter-spacing: 0; text-transform: none;
+  }
+  .planner-card .place { margin-top: .35rem; }
   .planner-card .status-line { max-width: none; }
   .planner-favorites {
-    color: var(--fav); list-style: none; padding: 0; margin: .4rem 0 0;
-    font-size: .82rem; font-weight: 600;
+    color: var(--fav); list-style: none; padding: 0; margin: .5rem 0 0;
+    font: 400 1.02rem/1.3 var(--serif);
   }
-  .planner-favorites li { display: flex; gap: .35rem; }
+  .planner-favorites li { display: flex; gap: .4rem; align-items: baseline; }
+  .planner-favorites li > span:first-child { font-size: .8rem; }
   .planner-journey {
-    border-left: 1px solid var(--border-strong); padding-left: .9rem;
     font-size: .79rem; line-height: 1.45; color: var(--muted);
-    display: grid; justify-items: start; gap: .12rem;
+    display: grid; justify-items: start; gap: .15rem;
+  }
+  .planner-journey .local::before {
+    content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem;
+    border-radius: 50%; background: var(--new); box-shadow: 0 0 0 3px var(--new-soft); vertical-align: .05rem;
+  }
+  /* How far the trip reaches, drawn from the same train time as the text: the
+     bar fills to 12 hours, coloured from green (an easy trip) to wine. */
+  .planner-reach {
+    position: relative; display: block; width: 100%; max-width: 10rem; height: 4px; margin: .25rem 0 .2rem;
+    border-radius: 2px; background: repeating-linear-gradient(90deg, var(--border) 0 calc(33.333% - 1px), var(--bg) 0 33.333%);
+    overflow: hidden;
+  }
+  .planner-reach::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--reach) * 100%); border-radius: 2px;
+    background: linear-gradient(90deg, #3f8a5c, #c08a3e 45%, #773049) 0 0 / 10rem 100% no-repeat;
   }
   .planner-journey .time, .planner-journey .local { color: var(--text); font-weight: 700; }
   .planner-journey .dticket, .planner-journey a { color: var(--accent); }
   .planner-journey a { text-underline-offset: .15em; }
   .planner-programme { grid-column: 2; }
-  .planner-programme summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: .8rem; font-weight: 600; padding-block: .3rem; }
+  .planner-programme summary {
+    display: inline-flex; align-items: center; gap: .4rem; width: fit-content; cursor: pointer; list-style: none;
+    color: var(--accent); font-size: .78rem; font-weight: 700; padding-block: .3rem;
+  }
+  .planner-programme summary::-webkit-details-marker { display: none; }
+  .planner-programme summary::before {
+    content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg); transition: transform .2s ease; margin-right: .1rem;
+  }
+  .planner-programme details[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+  .planner-programme summary .works { color: var(--muted); font-weight: 600; }
   .planner-programme summary:hover { text-decoration: underline; text-underline-offset: .15em; }
+  .planner-programme details[open] > summary { margin-bottom: .3rem; }
   .planner-programme .repertoire-label { display: none; }
   .planner-programme .repertoire-list { display: grid; justify-items: start; gap: .2rem; }
   .planner-programme .piece:not(.favorite) { color: var(--text); background: var(--chip-bg); }
   .planner-card .links {
     grid-column: 3; align-self: start; flex-direction: row; align-items: center;
-    flex-wrap: wrap; justify-content: flex-start; gap: .15rem .75rem; padding-left: .9rem;
+    flex-wrap: wrap; justify-content: flex-start; gap: .15rem .9rem;
   }
   .planner-card a.link { padding: .32rem 0; text-decoration: underline; text-underline-offset: .15em; }
   .planner-card a.link:hover { background: none; color: var(--text); }
@@ -754,9 +868,11 @@
     .planner-comparison { scroll-margin-top: 1rem; }
     .planner-compare-panel { grid-template-columns: minmax(0, 1fr); }
     .planner-compare-header select { width: 100%; }
-    .planner-compare-work ul { gap: .25rem; }
+    .planner-compare-work ul { gap: .55rem; }
     .planner-compare-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .planner-ticket { padding: .6rem; }
+    .planner-ticket { padding: .7rem .7rem .65rem; }
+    .planner-ticket .planner-journey::before { left: calc(-.7rem - 9px); }
+    .planner-ticket .planner-journey::after { right: calc(-.7rem - 9px); }
     .planner-ticket:last-child:nth-child(odd) { grid-column: 1 / -1; }
     [data-theme="planner"] .controls-wrap { position: static; }
     [data-theme="planner"] .controls { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
@@ -769,11 +885,10 @@
     .planner-date { grid-column: 1; grid-row: 1 / span 4; }
     .planner-date strong { font-size: 2.25rem; }
     .planner-journey, .planner-programme, .planner-card .links { grid-column: 2; padding-left: 0; }
-    .planner-journey { border: 0; }
-    .planner-programme summary, .planner-card a.link, .planner-journey a {
-      display: block; min-height: 2rem; padding-block: .4rem;
-    }
-    .planner-programme summary { display: list-item; }
+    .planner-card a.link, .planner-journey a { display: block; min-height: 2rem; padding-block: .4rem; }
+    .planner-programme summary { min-height: 2rem; }
+    .planner-journey { margin-top: .35rem; }
+    [data-theme="planner"] h1 span { padding-left: .3em; }
   }
 </style>
 </head>
@@ -788,8 +903,9 @@
 <section class="planner-comparison" id="plannerComparison" aria-labelledby="plannerCompareHeading" tabindex="-1" hidden>
   <div class="planner-compare-header">
     <div>
+      <p class="planner-kicker">One programme, several stages</p>
       <h2 id="plannerCompareHeading">Compare performances</h2>
-      <p>Same artist and listed works.</p>
+      <p>Same artist, same listed works — pick the date and the trip that suit you.</p>
     </div>
     <select id="plannerProgrammePicker" aria-label="Programme to compare"></select>
   </div>
@@ -1476,7 +1592,7 @@ const THEMES = [
   { id: "tickets", label: "Ticket stubs", fonts: "family=IBM+Plex+Mono:wght@400;700&family=Oswald:wght@500;600" },
   { id: "lanes", label: "Artist lanes", fonts: "family=Sora:wght@400;600", view: "lanes" },
   { id: "listings", label: "Magazine listings", fonts: "family=Libre+Franklin:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600", groupBy: "place" },
-  { id: "planner", label: "Concert Planner", fonts: "family=Instrument+Serif" },
+  { id: "planner", label: "Concert Planner", fonts: "family=Instrument+Serif:ital@0;1" },
 ];
 const THEME_KEY = "concert-watch-theme";
 let theme = THEMES[0];
@@ -1717,6 +1833,7 @@ function groupsOf(list) {
     }
     groups[groups.length - 1].rows.push(c);
   }
+  for (const g of groups) g.heading = g.heading.replace("</h2>", `<span class="count">${countLabel(g.rows.length)}</span></h2>`);
   return groups;
 }
 
@@ -1773,22 +1890,38 @@ function renderPlannerComparison() {
   const { rows } = group;
   const first = rows[0];
   const favorites = new Set(hitsOf(first).map(hit => hit.pieceIndex));
-  const works = first.pieces.map((piece, i) => favorites.has(i)
-    ? `<li class="favorite"><span role="img" aria-label="Favorite work">★</span> ${escapeHTML(piece)}</li>`
-    : `<li>${escapeHTML(piece)}</li>`).join("");
+  const works = first.pieces.map((piece, i) => {
+    const favorite = favorites.has(i);
+    return `<li${favorite ? ' class="favorite"' : ""}>${favorite ? '<span class="visually-hidden">Favorite work: </span>' : ""}${programmeEntryHTML(piece)}</li>`;
+  }).join("");
   const tickets = rows.slice(0, 3).map(plannerTicketHTML).join("");
   const more = rows.length > 3 ? `<details class="planner-more-dates"><summary>Show ${rows.length - 3} more ${rows.length === 4 ? "date" : "dates"}</summary>
     <div class="planner-compare-tickets">${rows.slice(3).map(plannerTicketHTML).join("")}</div></details>` : "";
   document.getElementById("plannerComparePanel").innerHTML = `
     <div class="planner-compare-work"><h3>${escapeHTML(first.artist)}</h3><ul aria-label="Listed works">${works}</ul></div>
-    <div><div class="planner-compare-tickets">${tickets}</div>${more}</div>`;
+    <div><p class="planner-dates-count">${rows.length} dates · ${new Set(rows.map(c => c.city)).size} ${new Set(rows.map(c => c.city)).size === 1 ? "city" : "cities"}</p><div class="planner-compare-tickets">${tickets}</div>${more}</div>`;
+}
+
+// Set like a printed programme: the composer above the work, when the listing
+// writes them as "Composer: Work". Only the layout changes — both halves are
+// the stored text, and a title without that shape is shown whole.
+function programmeEntryHTML(piece) {
+  const m = /^([^:]{2,40}):\s+(.+)$/.exec(piece);
+  if (!m) return `<span class="work">${escapeHTML(piece)}</span>`;
+  return `<span class="composer">${escapeHTML(m[1])}</span><span class="work">${escapeHTML(m[2])}</span>`;
 }
 
 function plannerJourneyHTML(c) {
   if (c.location_tag === "berlin") return '<span class="local">Local concert</span>';
   const travel = travelOf(c);
   const estimateMissing = travel?.train || travel?.noTrain ? "" : '<span>Travel time unavailable</span>';
-  return estimateMissing + travelParts(c).join("");
+  const parts = travelParts(c);
+  // The bar sits under the time it draws, and only a train time gets one.
+  if (travel?.train && parts.length) {
+    const reach = Math.min(1, roundedTravelMinutes(travel.train.minutes) / (12 * 60)).toFixed(3);
+    parts.splice(1, 0, `<span class="planner-reach" style="--reach:${reach}" aria-hidden="true"></span>`);
+  }
+  return estimateMissing + parts.join("");
 }
 
 function plannerTicketHTML(c) {
@@ -1930,6 +2063,11 @@ function cardHTML(c) {
       </article>`;
 }
 
+function worksCountHTML(pieces) {
+  const n = Array.isArray(pieces) ? pieces.filter(p => typeof p === "string" && p.trim()).length : 0;
+  return n ? ` <span class="works">· ${n} ${n === 1 ? "work" : "works"}</span>` : "";
+}
+
 function plannerCardHTML(c) {
   const d = new Date(c.date + "T00:00:00");
   const hits = hitsOf(c);
@@ -1939,10 +2077,10 @@ function plannerCardHTML(c) {
   const programme = program + piecesHTML(c.pieces, hits);
   const hasProgrammeDetails = c.program || Array.isArray(c.pieces);
   const programmeHTML = programme && hasProgrammeDetails ?
-    `<details><summary>Programme</summary>${programme}</details>` : programme;
+    `<details><summary>Programme${worksCountHTML(c.pieces)}</summary>${programme}</details>` : programme;
   const group = plannerConcertGroups.get(c);
   const compareLink = group === undefined ? "" :
-    `<a class="planner-compare-link" href="#plannerComparison" data-planner-compare="${group}">Compare dates ↑</a>`;
+    `<a class="planner-compare-link" href="#plannerComparison" data-planner-compare="${group}">Compare dates <span class="count">${plannerProgrammes[group].rows.length}</span></a>`;
   const links = linksOf(c);
   return `
       <article class="${cardClasses(c, "planner-card")}" data-id="${escapeHTML(c.id || "")}">
