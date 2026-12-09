@@ -1065,6 +1065,10 @@
     [data-theme="poster"] header { margin-top: 0; }
     [data-theme="poster"] #posterFeature { font-size: clamp(2.35rem, 8vw, 3rem); }
   }
+  @media (max-width: 480px) {
+    [data-theme="poster"] header { grid-template-columns: 1fr; }
+    [data-theme="poster"] .hall-photo { grid-column: 1; grid-row: auto; --photo-height: 6.5rem; margin-top: .9rem; }
+  }
 
 </style>
 </head>
