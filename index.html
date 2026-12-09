@@ -1015,6 +1015,15 @@
     grid-template-columns: 1fr; gap: .7rem; margin-top: .75rem; padding: clamp(.85rem, 2vw, 1.5rem);
   }
   [data-theme="classic"] .feature-place { padding: .55rem 0 0; border: 0; border-top: 1px solid #906e79; }
+  /* Beside the feature panel the photo is tall enough to carry its caption
+     over the dark stalls, so it ends flush with the panel. */
+  @media (min-width: 641px) {
+    [data-theme="classic"] .hall-photo { position: relative; }
+    [data-theme="classic"] .hall-photo figcaption {
+      position: absolute; right: .5rem; bottom: .45rem; padding: .15rem .45rem;
+      color: #fff; background: #201916dc; font-size: .66rem;
+    }
+  }
 
   [data-theme="swiss"] header { column-gap: 1rem; border-top: 7px solid var(--text); padding-top: .85rem; }
   [data-theme="swiss"] .eyebrow { border: 0; padding: 0; }
