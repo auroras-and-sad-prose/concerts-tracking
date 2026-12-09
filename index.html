@@ -297,8 +297,8 @@
   }
 
   /* =====================================================================
-     Themes. "classic" is everything above and stays the default, dark mode
-     included. The other designs are picked from the theme control and
+     Themes. Classic is the default and builds on the base rules above
+     with its own palette, dark mode and programme layout below. The other designs are picked from the theme control and
      remembered per browser. Each one is scoped to [data-theme="…"].
      ===================================================================== */
 
@@ -620,6 +620,87 @@
   @media (max-width: 900px) { [data-theme="listings"] .group-body { column-count: 2; } }
   @media (max-width: 560px) { [data-theme="listings"] .group-body { column-count: 1; } }
 
+  /* Classic takes its colour and hierarchy from a printed concert programme. */
+  [data-theme="classic"] {
+    --bg: #f8f5ef; --card-bg: #fffcf6; --text: #282122; --accent: #773547;
+    --accent-soft: #f1e4e6; --border: #ded5c9; --muted: #625851; --faint: #756a60;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-theme="classic"] {
+      --bg: #1c191b; --card-bg: #252024; --text: #f6eee4; --accent: #edaab8;
+      --accent-soft: #3e2a33; --border: #51454a; --muted: #cbbdb6; --faint: #b6a7a3;
+    }
+  }
+  [data-theme="classic"] :is(header, main, .controls, footer) { max-width: 64rem; }
+  [data-theme="classic"] header { padding-top: clamp(1.3rem, 4vw, 3rem); }
+  [data-theme="classic"] h1 { font-size: clamp(2.4rem, 6vw, 5rem); letter-spacing: -.05em; }
+  [data-theme="classic"] .eyebrow { border-top: 3px double var(--accent); padding-top: .65rem; letter-spacing: .18em; }
+  #classicFeature:not([hidden]) {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: end;
+    background: #472535; color: #fff3de; margin-top: 1.2rem; padding: clamp(1rem, 3vw, 2rem);
+    border-inline-start: .35rem solid #bf9556;
+  }
+  .feature-label { color: #e7c793; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+  #featureTitle { font: 500 clamp(1.4rem, 3vw, 2.7rem)/1.07 var(--serif); margin: .45rem 0; text-wrap: balance; }
+  .feature-place { border-inline-start: 1px solid #906e79; padding-inline-start: 1rem; font-size: .82rem; }
+  .feature-place time { color: #e7c793; font-weight: 700; }
+  .feature-place p { margin: .25rem 0; }
+  .feature-place a { color: inherit; }
+  [data-theme="classic"] .month-heading { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--accent); font-size: 1.65rem; }
+  [data-theme="classic"] .month-heading .count { display: inline; font: .78rem var(--sans); color: var(--muted); }
+  [data-theme="classic"] .card { border-radius: 0; border-width: 0 0 1px; margin: 0; box-shadow: none; }
+  [data-theme="classic"] .card.favorite { border-inline-start: 3px solid var(--fav); }
+  [data-theme="classic"] .card.flagged { border-inline-start: 3px solid var(--alert); }
+  [data-theme="classic"] .date-col { border: 0; background: transparent; }
+  [data-theme="classic"] .date-col .day { font-size: 2rem; }
+  @media (max-width: 640px) {
+    #classicFeature:not([hidden]) { grid-template-columns: 1fr; gap: .55rem; margin-top: .7rem; }
+    .feature-place { border: 0; padding: 0; }
+    .feature-place p { display: inline; margin-inline-start: .35rem; }
+    .feature-place > span { display: block; }
+    [data-theme="classic"] .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-theme="classic"] .controls :is(select, input[type="search"]) { width: 100%; min-width: 0; max-width: 100%; }
+  }
+
+  @media (min-width: 761px) {
+    [data-theme="swiss"] .group { grid-template-columns: clamp(5.75rem, 10vw, 8rem) minmax(0, 1fr); gap: 1rem; }
+    [data-theme="swiss"] .card { grid-template-columns: 4.2rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) auto; gap: .55rem; overflow-wrap: anywhere; }
+  }
+  [data-theme="swiss"] .card .repertoire-list .piece { display: block; }
+
+  [data-theme="poster"] .card.poster-lead {
+    grid-column: 1 / -1; border-top: .5rem solid var(--text); border-bottom: 2px solid var(--text);
+    border-radius: 0; min-height: 0;
+  }
+  [data-theme="poster"] .card.poster-lead .artist { font: italic 500 clamp(3rem, 7vw, 6rem)/.95 var(--serif); overflow-wrap: anywhere; }
+  @media (min-width: 720px) {
+    [data-theme="poster"] .card.poster-lead { flex-direction: row; gap: 3rem; padding-block: 2.5rem; }
+    [data-theme="poster"] .card.poster-lead .date-col { flex-direction: column; border-right: 1px solid; padding-right: 1.5rem; }
+  }
+  [data-theme="calendar"] header { padding-top: 2rem; }
+  [data-theme="calendar"] .eyebrow { border-bottom: 2px solid currentColor; padding-bottom: .55rem; }
+  [data-theme="calendar"] h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.06em; }
+  [data-theme="calendar"] .cal-month-head { color: #224966; }
+  [data-theme="lanes"] header { padding-block: 2rem 1.4rem; }
+  [data-theme="lanes"] h1 { font-size: clamp(2.4rem, 5.5vw, 4.8rem); letter-spacing: -.065em; }
+  [data-theme="lanes"] .eyebrow { border-inline-start: .35rem solid var(--lane-today); padding-inline-start: .6rem; }
+  .cal-month { border: 1px solid var(--border-strong); border-radius: 3px; }
+  .cal-month-head { border-bottom: 2px solid var(--text); padding-bottom: .45rem; }
+  .cal-day:where(.weekend:not(.sel)) { background: #f4f0e7; }
+  button.cal-day { font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+  .cal-day .star { top: 0; }
+  [data-theme="tickets"] .date-col .reach { margin-bottom: .4rem; }
+  [data-theme="tickets"] .date-col .route { margin-top: .65rem; border-top: 1px dashed currentColor; overflow-wrap: anywhere; }
+  .lanes-scroll { overflow-x: auto; }
+  .lanes { min-width: var(--timeline-width); }
+  .lanes::before { content: ""; grid-column: 1; grid-row: 1; position: sticky; left: 0; z-index: 1; background: var(--bg); }
+  .lane-name { position: sticky; left: 0; z-index: 1; background: var(--bg); border-left: 4px solid var(--artist); padding-left: .55rem; }
+  .lane-track:not(.no-dates) { background: linear-gradient(transparent calc(50% - .5px), var(--border) 50%, transparent calc(50% + 1px)); }
+  [data-theme="listings"] .card.listing { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .65rem; border-top: 1px solid var(--border); padding-top: .55rem; margin-bottom: .65rem; }
+  [data-theme="listings"] .listing .when { white-space: normal; font-size: .68rem; color: var(--muted); }
+  [data-theme="listings"] .listing .when b { display: block; color: var(--text); font: 1.8rem/1.05 var(--serif); }
+  [data-theme="listings"] .listing .status-line { grid-column: 2; }
+
   /* ---------- 7. Concert Planner ---------- */
   :root[data-theme="planner"] {
     color-scheme: light;
@@ -925,6 +1006,7 @@
   <h1>Upcoming <span>Concerts</span></h1>
   <div class="subtitle" id="subtitle">Loading…</div>
   <a class="planner-masthead-link" id="plannerMastheadLink" href="#concertFilters" hidden>Browse all dates ↓</a>
+  <section id="classicFeature" aria-labelledby="featureLabel featureTitle" hidden></section>
 </header>
 
 <section class="planner-comparison" id="plannerComparison" aria-labelledby="plannerCompareHeading" tabindex="-1" hidden>
@@ -1740,6 +1822,7 @@ function renderCalendar(list, today) {
       count += rows.length;
       const cls = ["cal-day",
         iso < today ? "past" : "",
+        d.getDay() === 0 || d.getDay() === 6 ? "weekend" : "",
         sel && iso >= sel.from && iso <= sel.to ? "sel" : "",
         rows.some(c => c.location_tag === "berlin") ? "berlin" : ""].filter(Boolean).join(" ");
       if (!rows.length) { cells += `<span class="${cls}">${d.getDate()}</span>`; continue; }
@@ -1748,7 +1831,7 @@ function renderCalendar(list, today) {
       const label = `${d.getDate()} ${MONTH[d.getMonth()]}: ` + rows.map(c => `${c.artist} in ${c.city}`).join("; ");
       cells += `<button type="button" class="${cls}" data-day="${iso}" title="${escapeHTML(label)}" aria-label="${escapeHTML(label)}">${d.getDate()}<span class="dots">${dots}</span>${star}</button>`;
     }
-    months += `<div class="cal-month"><div class="cal-month-head">${MONTH[m.getMonth()]} ${m.getFullYear()}<small>${count}</small></div><div class="cal-grid">${cells}</div></div>`;
+    months += `<div class="cal-month"><div class="cal-month-head">${MONTH[m.getMonth()]} ${m.getFullYear()}<small>${countLabel(count)}</small></div><div class="cal-grid">${cells}</div></div>`;
   }
   const artists = [...new Set(list.map(c => c.artist))].sort((a, b) => artistIndex(a) - artistIndex(b));
   const legend = artists.map(a => `<span><i class="swatch" style="${artistStyle(a)}"></i>${escapeHTML(a)}</span>`).join("");
@@ -1813,13 +1896,13 @@ function renderLanes(list, today) {
     const berlinLabels = [...new Set(rows.filter(c => c.location_tag === "berlin").map(c => c.date.slice(0, 7)))]
       .map(ym => rows.find(c => c.location_tag === "berlin" && c.date.startsWith(ym)))
       .map(c => `<span class="lane-label" style="left:${pct(c.date)}">Berlin</span>`).join("");
-    lanes += `<div class="lane-name"><b>${escapeHTML(name)}</b><small>${note}</small></div>` +
+    lanes += `<div class="lane-name" style="${artistStyle(name)}"><b>${escapeHTML(name)}</b><small>${note}</small></div>` +
       `<div class="lane-track${rows.length ? "" : " no-dates"}">${grid}<span class="lane-today" style="left:${pct(today)}"></span>${berlinLabels}${dots}</div>`;
   }
   return `<div class="lanes-key"><span><i class="swatch" style="background:#999;width:.7rem;height:.7rem;box-shadow:0 0 0 2px #111"></i>Berlin</span>` +
     `<span><i class="swatch" style="background:#999;box-shadow:0 0 0 3px #f6e0a8"></i>plays a favorite</span>` +
     `<span><i style="display:inline-block;width:2px;height:.9rem;background:var(--lane-today)"></i>today</span></div>` +
-    `<div class="lanes"><div class="axis">${ticks}</div>${lanes}</div>` +
+    `<div class="lanes-scroll" tabindex="0" role="region" aria-label="Concert timeline by artist"><div class="lanes" style="--timeline-width:${Math.ceil(span / (86400000 * 30)) * 4 + 8}rem"><div class="axis">${ticks}</div>${lanes}</div></div>` +
     `<div class="lanes-note">Each dot is one concert. Click it to jump to its card.</div>`;
 }
 
@@ -2061,6 +2144,10 @@ function render() {
   }
 
   const main = document.getElementById("main");
+  const feature = document.getElementById("classicFeature");
+  const lead = theme.id === "classic" && list.find(c => !c.status && hitsOf(c).length);
+  feature.hidden = !lead;
+  feature.innerHTML = lead ? classicFeatureHTML(lead, favorite) : "";
   updateFilterSummary(list.length, search);
   const withFavorite = list.filter(c => hitsOf(c).length > 0).length;
   const fresh = list.filter(isNew).length;
@@ -2078,6 +2165,7 @@ function render() {
   main.innerHTML = groupsOf(list)
     .map(g => `<section class="group">${g.heading}<div class="group-body">${g.rows.map(card).join("")}</div></section>`)
     .join("");
+  if (theme.id === "poster") main.querySelector(".card:not(.flagged)")?.classList.add("poster-lead");
 }
 
 // The concert's own page leads: a reader deciding whether to go wants the
@@ -2093,6 +2181,19 @@ function linksOf(c) {
     detailUrl ? `<a class="link" href="${escapeHTML(detailUrl)}" target="_blank" rel="noopener">Details ↗</a>` : "",
     safeUrl ? `<a class="link${detailUrl ? " secondary" : ""}" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ""
   ].filter(Boolean).join("");
+}
+
+function classicFeatureHTML(c, favorite) {
+  const hits = hitsOf(c);
+  const work = hits.find(hit => hit.slug === favorite) || hits[0];
+  const title = c.pieces[work.pieceIndex];
+  const date = new Date(c.date + "T00:00:00");
+  const when = date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  return `<div><div class="feature-label" id="featureLabel">Next favorite work</div>
+      <h2 id="featureTitle">${escapeHTML(title)}</h2>
+      <div>${escapeHTML(c.artist)}</div></div>
+    <div class="feature-place"><time datetime="${escapeHTML(c.date)}">${when}</time>
+      <p>${concertPlaceHTML(c)}</p>${travelHTML(c)}</div>`;
 }
 
 function cardClasses(c, extra = "") {
@@ -2199,7 +2300,8 @@ function listingHTML(c) {
   const fresh = newTagHTML(c);
   return `
       <article class="${cardClasses(c, "listing")}" data-id="${escapeHTML(c.id || "")}">
-        <p>${hits.length ? '<span class="lead-star">★ </span>' : ""}<strong class="artist">${escapeHTML(c.artist)}</strong>${status ? " " + status : ""}${fresh ? " " + fresh : ""}${c.program ? ` — ${escapeHTML(c.program)}.` : ""} ${works ? works + "." : ""} ${where}${where ? "." : ""}${trip} <span class="when">${DOW[d.getDay()]} ${d.getDate()} ${MONTH_ABBR[d.getMonth()]}</span>${linksOf(c)}</p>
+        <time class="when" datetime="${escapeHTML(c.date)}">${DOW[d.getDay()]}<b>${d.getDate()}</b>${MONTH_ABBR[d.getMonth()]} ${d.getFullYear()}</time>
+        <p>${hits.length ? '<span class="lead-star">★ </span>' : ""}<strong class="artist">${escapeHTML(c.artist)}</strong>${status ? " " + status : ""}${fresh ? " " + fresh : ""}${c.program ? ` — ${escapeHTML(c.program)}.` : ""} ${works ? works + "." : ""} ${where}${where ? "." : ""}${trip} ${linksOf(c)}</p>
         ${statusLineHTML(c)}
       </article>`;
 }
