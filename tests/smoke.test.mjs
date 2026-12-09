@@ -320,8 +320,16 @@ describe("the concert page", () => {
   });
 
   test("Classic features an upcoming favorite and follows the current filters", async () => {
-    const { page, errors } = await open({});
-    const feature = page.locator("#classicFeature");
+    const cancelled = {
+      ...FIXTURE_CONCERTS.concerts[0], id: "cancelled-favorite", date: iso(1),
+      venue: "Earlier venue", status: "cancelled", status_note: "Concert called off",
+    };
+    const { page, errors } = await open({ concerts: { concerts: [cancelled, ...FIXTURE_CONCERTS.concerts] } });
+    const feature = page.getByRole("region", { name: /Next favorite work.*Brahms/ });
+    const flagged = page.locator(".card.flagged.favorite");
+    assert.equal(await flagged.evaluate(el => getComputedStyle(el).borderInlineStartWidth), "3px");
+    assert.equal(await flagged.evaluate(el => getComputedStyle(el).borderInlineStartColor),
+      await flagged.locator(".tag.status").evaluate(el => getComputedStyle(el).backgroundColor));
     assert.match(await feature.locator("h2").innerText(), /Brahms Violin Concerto/);
     assert.match(await feature.innerText(), /Philharmonie/);
     await page.selectOption("#artistFilter", "Olga Scheps");
@@ -329,6 +337,7 @@ describe("the concert page", () => {
     await page.click("#clearFilters");
     assert.equal(await feature.isVisible(), true);
     await page.selectOption("#themePicker", "poster");
+    assert.match(await page.locator(".poster-lead").innerText(), /Philharmonie/);
     assert.equal(await feature.isHidden(), true);
     assert.deepEqual(errors, []);
     await page.close();
