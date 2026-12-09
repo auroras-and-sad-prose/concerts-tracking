@@ -999,6 +999,9 @@
     padding-block: .3rem; text-align: right; color: var(--muted);
     font: 500 .73rem/1.35 var(--sans);
   }
+  /* When the caption wraps, it breaks after "Cover photograph ·" rather than
+     inside the hall's name. */
+  .hall-photo figcaption span { display: inline-block; }
   [data-theme="planner"] .hall-photo { display: none; }
   [data-theme="classic"] header, [data-theme="swiss"] header, [data-theme="tickets"] header {
     display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -1063,7 +1066,7 @@
   <p id="posterFeature" hidden></p>
   <div class="subtitle" id="subtitle">Loading…</div>
   <a class="planner-masthead-link" id="plannerMastheadLink" href="#concertFilters" hidden>Browse all dates ↓</a>
-  <figure class="hall-photo"><figcaption>Cover photograph · Palau de la Música Catalana, Barcelona</figcaption></figure>
+  <figure class="hall-photo"><figcaption>Cover photograph · <span>Palau de la Música Catalana, Barcelona</span></figcaption></figure>
   <section id="classicFeature" aria-labelledby="featureLabel featureTitle" hidden></section>
 </header>
 
