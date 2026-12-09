@@ -116,7 +116,12 @@
   #filterSummary { overflow-wrap: anywhere; }
   #clearFilters { font: inherit; color: var(--text); background: transparent; border: 0; padding: .25rem 0; text-decoration: underline; cursor: pointer; }
   #clearFilters:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 640px) { .controls-wrap { position: static; } }
+  @media (max-width: 640px) {
+    html:not([data-theme="planner"]) .controls-wrap { max-height: 50vh; overflow-y: auto; }
+    .filter-state:not([hidden]) { flex-wrap: nowrap; gap: .5rem; }
+    #filterSummary { flex: 1; min-width: 0; }
+    #clearFilters { flex-shrink: 0; }
+  }
   .controls select, .controls input {
     background: var(--card-bg); color: var(--text);
     border: 1px solid var(--border-strong); border-radius: 8px;
@@ -250,7 +255,7 @@
   /* card-bg, not white: the alert red flips light in dark mode, and the label
      has to stay legible on both. */
   .tag.status { background: var(--alert); color: var(--card-bg); text-transform: uppercase; letter-spacing: .06em; }
-  .tag.favorite { background: var(--fav-soft); color: var(--fav); }
+  .tag.favorite { background: var(--fav-soft); color: var(--fav); max-width: 100%; overflow-wrap: anywhere; }
   .tag.new { background: var(--new-soft); color: var(--new); }
 
   /* Declared before .card.flagged so that, on a card which is both, the red
@@ -415,7 +420,7 @@
   [data-theme="poster"] .card a.link, [data-theme="poster"] .card a.link.secondary { color: var(--text); padding: 0 0 2px; border-radius: 0; border-bottom: 1px solid currentColor; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 500; }
   [data-theme="poster"] .card a.link:hover { background: none; }
   [data-theme="poster"] .tag { background: none; color: var(--text); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); border-radius: 999px; letter-spacing: .12em; text-transform: uppercase; }
-  [data-theme="poster"] .tag.favorite { background: #151515; color: #fbf8f3; box-shadow: none; }
+  [data-theme="poster"] .tag.favorite { background: #151515; color: #fbf8f3; box-shadow: none; letter-spacing: .03em; text-transform: none; }
   [data-theme="poster"] .tag.status { background: var(--alert); color: #ffffff; box-shadow: none; }
   [data-theme="poster"] .tag.new { background: var(--new); color: #ffffff; box-shadow: none; }
   [data-theme="poster"] .tag.loc-berlin {
@@ -506,7 +511,7 @@
   [data-theme="tickets"] .card .artist { font-weight: 500; font-size: 1.75rem; text-transform: uppercase; line-height: 1; }
   [data-theme="tickets"] .tag.loc-berlin, [data-theme="tickets"] .tag.loc-germany, [data-theme="tickets"] .tag.loc-europe { display: none; }
   [data-theme="tickets"] .tag { border-radius: 0; }
-  [data-theme="tickets"] .tag.favorite { background: none; color: var(--fav); box-shadow: inset 0 0 0 2px var(--fav); padding: .25rem .5rem; letter-spacing: .12em; text-transform: uppercase; }
+  [data-theme="tickets"] .tag.favorite { background: none; color: var(--fav); box-shadow: inset 0 0 0 2px var(--fav); padding: .25rem .5rem; letter-spacing: .03em; }
   [data-theme="tickets"] .card .place { font-size: .8rem; margin-top: .45rem; }
   [data-theme="tickets"] .card .program { font-size: .76rem; }
   [data-theme="tickets"] .card .repertoire { border-top: 1px dashed var(--border); padding-top: .5rem; }
@@ -955,9 +960,10 @@
       </select>
     </div>
     <div class="filter-state" id="filterState" hidden>
-      <span id="filterSummary" role="status"></span>
+      <span id="filterSummary"></span>
       <button id="clearFilters" type="button">Clear filters</button>
     </div>
+    <span id="filterAnnouncement" class="visually-hidden" role="status"></span>
   </div>
 </div>
 
@@ -1474,7 +1480,7 @@ function indexFavorites(concerts) {
 }
 
 function favoriteTagHTML(concert) {
-  const titles = [...new Set(hitsOf(concert).map(hit => concert.pieces[hit.pieceIndex]))];
+  const titles = [...new Map(hitsOf(concert).map(hit => [hit.slug, hit.title])).values()];
   if (!titles.length) return "";
   return `<span class="tag favorite"><span aria-hidden="true">★</span> <span class="visually-hidden">Favorite works: </span>${escapeHTML(titles.join(" · "))}</span>`;
 }
@@ -1985,16 +1991,24 @@ function withinPlannerJourney(concert, maxMinutes) {
 const sharedFilters = ["artistFilter", "instrumentFilter", "favoriteFilter", "newFilter", "countryFilter"]
   .map(id => document.getElementById(id));
 
-function updateFilterSummary(count) {
+let filterAnnouncementTimer;
+
+function updateFilterSummary(count, search) {
   const labels = sharedFilters.filter(select => select.value).map(select => select.selectedOptions[0].text);
-  if (searchBox.value.trim()) labels.push(`Search “${searchBox.value.trim()}”`);
+  if (search) labels.push(`Search “${searchBox.value.trim()}”`);
   if (theme.id === "planner") {
     if (plannerBerlin.getAttribute("aria-pressed") === "true") labels.push("In Berlin");
     if (plannerTrainLimit.value) labels.push(`From Berlin: ${plannerTrainLimit.selectedOptions[0].text}`);
   }
   if (calendarSelection) labels.push(rangeLabel(calendarSelection));
   document.getElementById("filterState").hidden = !labels.length;
-  document.getElementById("filterSummary").textContent = [countLabel(count), ...labels].join(" · ");
+  const summary = [countLabel(count), ...labels].join(" · ");
+  document.getElementById("filterSummary").textContent = summary;
+  const announcement = document.getElementById("filterAnnouncement");
+  clearTimeout(filterAnnouncementTimer);
+  if (announcement.textContent !== summary) {
+    filterAnnouncementTimer = setTimeout(() => { announcement.textContent = summary; }, 300);
+  }
 }
 
 function render() {
@@ -2047,7 +2061,7 @@ function render() {
   }
 
   const main = document.getElementById("main");
-  updateFilterSummary(list.length);
+  updateFilterSummary(list.length, search);
   const withFavorite = list.filter(c => hitsOf(c).length > 0).length;
   const fresh = list.filter(isNew).length;
   document.getElementById("subtitle").textContent =

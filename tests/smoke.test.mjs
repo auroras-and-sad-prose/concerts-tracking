@@ -293,7 +293,7 @@ describe("the concert page", () => {
     const starred = page.locator(".card.favorite");
     assert.equal(await starred.count(), 1);
     assert.match(await starred.innerText(), /Julia Fischer/);
-    assert.match(await starred.locator(".tag.favorite").innerText(), /Brahms Violin Concerto/);
+    assert.match(await starred.locator(".tag.favorite").innerText(), /Brahms — Violin Concerto in D major, Op\. 77/);
 
     // The individual work is marked, not the whole programme.
     assert.equal(await page.locator(".piece.favorite").count(), 1);
@@ -342,6 +342,7 @@ describe("the concert page", () => {
     assert.equal(await page.locator("#filterState").isHidden(), true);
     assert.equal(await page.locator("#artistFilter").evaluate(el => el === document.activeElement), true);
     assert.equal(await page.locator(".card").count(), 3);
+    await page.waitForFunction(() => document.getElementById("filterAnnouncement").textContent === "3 concerts");
 
     assert.deepEqual(errors, []);
     await page.close();
@@ -637,6 +638,13 @@ describe("the concert page", () => {
       assert.match(await page.locator("#main").innerText(), /5h 30m/, theme);
     }
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const theme of themes) {
+      await page.selectOption("#themePicker", theme);
+      assert.equal(await page.locator("#concertFilters").evaluate(el => getComputedStyle(el).position),
+        theme === "planner" ? "static" : "sticky", theme);
+    }
+
     assert.deepEqual(errors, []);
     await page.close();
   });
@@ -699,6 +707,22 @@ describe("the concert page", () => {
     assert.equal(await berlin.getAttribute("aria-pressed"), "true");
     assert.equal(await limit.inputValue(), "");
     assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany"]);
+    assert.match(await page.locator("#filterSummary").innerText(), /In Berlin/);
+    await page.click("#clearFilters");
+    assert.equal(await berlin.getAttribute("aria-pressed"), "false");
+    assert.equal(await page.locator("#filterState").isHidden(), true);
+    assert.equal((await cities()).length, 3);
+
+    await page.fill("#searchBox", "Kempen");
+    await limit.selectOption("240");
+    assert.match(await page.locator("#filterSummary").innerText(), /1 concert · Search “Kempen” · From Berlin: Up to 4h/);
+    assert.deepEqual(await cities(), ["Kempen · Germany"]);
+    await page.click("#clearFilters");
+    assert.equal(await page.locator("#searchBox").inputValue(), "");
+    assert.equal(await limit.inputValue(), "");
+    assert.equal(await page.locator("#filterState").isHidden(), true);
+    assert.equal((await cities()).length, 3);
+
     await limit.selectOption("120");
     assert.equal(await berlin.getAttribute("aria-pressed"), "false");
     assert.deepEqual(await cities(), ["Berlin · Philharmonie · Germany"]);
@@ -781,6 +805,17 @@ describe("the concert page", () => {
     await page.click("[data-cal-clear]");
     assert.equal(await page.locator(".card").count(), 3);
 
+    await page.click(`[data-day="${SOON}"]`);
+    await page.click(`[data-day="${LATER}"]`, { modifiers: ["Shift"] });
+    const range = await page.locator(".cal-selection strong").innerText();
+    assert.match(range, / – /);
+    assert.equal(await page.locator("#filterSummary").innerText(), `3 concerts · ${range}`);
+    await page.click("#clearFilters");
+    assert.equal(await page.locator(".cal-day.sel").count(), 0);
+    assert.equal(await page.locator("[data-cal-clear]").count(), 0);
+    assert.equal(await page.locator("#filterState").isHidden(), true);
+    assert.equal(await page.locator(".card").count(), 3);
+
     assert.deepEqual(errors, []);
     await page.close();
   });
@@ -816,8 +851,15 @@ describe("the concert page", () => {
   test("searches, and says so when nothing matches", async () => {
     const { page, errors } = await open({});
 
+    await page.fill("#searchBox", "-?");
+    assert.equal(await page.locator(".card").count(), 3);
+    assert.equal(await page.locator("#filterState").isHidden(), true);
+
     await page.fill("#searchBox", "kempen");
     assert.equal(await page.locator(".card").count(), 1);
+    assert.equal(await page.locator("#filterSummary").innerText(), "1 concert · Search “kempen”");
+    await page.waitForFunction(() =>
+      document.getElementById("filterAnnouncement").textContent === "1 concert · Search “kempen”");
 
     await page.fill("#searchBox", "no such concert anywhere");
     assert.equal(await page.locator(".card").count(), 0);
