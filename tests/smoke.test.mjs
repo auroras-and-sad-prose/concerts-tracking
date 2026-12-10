@@ -337,7 +337,11 @@ describe("the concert page", () => {
     await page.click("#clearFilters");
     assert.equal(await feature.isVisible(), true);
     await page.selectOption("#themePicker", "poster");
-    assert.match(await page.locator(".poster-lead").innerText(), /Philharmonie/);
+    const poster = page.locator("#posterFeature");
+    assert.match(await poster.innerText(), /Julia Fischer/);
+    assert.equal(await poster.locator("time").getAttribute("datetime"), SOON);
+    await page.fill("#searchBox", "no matching concert");
+    assert.equal(await poster.isHidden(), true);
     assert.equal(await feature.isHidden(), true);
     assert.deepEqual(errors, []);
     await page.close();
