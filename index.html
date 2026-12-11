@@ -13,7 +13,7 @@
      carries every piece of interface text. Both stacks fall back to widely
      installed faces so the page still reads correctly if the webfonts fail. */
   :root {
-    --hall-photo: url("assets/concert-planner-hall.webp");
+    --hall-photo: url("assets/sofia-orchestra.webp");
     color-scheme: light dark;
     --serif: "PT Serif", Georgia, "Times New Roman", serif;
     --sans: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -42,6 +42,9 @@
     --new-soft: #e2f3e8;
     --shadow: 0 1px 2px rgba(21, 27, 38, .04);
     --shadow-hover: 0 8px 24px -16px rgba(21, 27, 38, .45);
+  }
+  @media (min-resolution: 1.5dppx) {
+    :root { --hall-photo: url("assets/sofia-orchestra-large.webp"); }
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -993,7 +996,7 @@
   .hall-photo { display: flex; flex-direction: column; min-width: 0; margin: 0; }
   .hall-photo::before {
     content: ""; flex: 1 0 var(--photo-height, 4rem);
-    background: #352623 var(--hall-photo) center var(--hall-position, 58%) / cover no-repeat;
+    background: #352623 var(--hall-photo) center 55% / cover no-repeat;
   }
   .hall-photo figcaption {
     padding-block: .3rem; text-align: right; color: var(--muted);
@@ -1037,7 +1040,7 @@
     background: #f5eadd; color: #381e26;
   }
   [data-theme="poster"] header > :not(.hall-photo) { grid-column: 1; }
-  [data-theme="poster"] .hall-photo { grid-column: 2; grid-row: 1 / span 4; --hall-position: 64%; }
+  [data-theme="poster"] .hall-photo { grid-column: 2; grid-row: 1 / span 4; }
   [data-theme="poster"] .hall-photo::before { background-color: #b5827a; background-blend-mode: luminosity; }
   [data-theme="poster"] .hall-photo figcaption { color: #62494b; font-style: italic; }
   [data-theme="poster"] header:has(#posterFeature:not([hidden])) h1 { font: 500 1.1rem/1.2 var(--serif); letter-spacing: 0; }
@@ -1048,17 +1051,15 @@
   :is([data-theme="calendar"], [data-theme="lanes"], [data-theme="listings"]) .hall-photo {
     --photo-height: clamp(4rem, 7vw, 6.25rem); margin-top: .85rem;
   }
-  [data-theme="calendar"] .hall-photo { --photo-height: clamp(5rem, 11vw, 9.5rem); --hall-position: 65%; }
-  [data-theme="lanes"] .hall-photo { --hall-position: 68%; }
-  [data-theme="listings"] .hall-photo { --hall-position: 58%; }
+  [data-theme="calendar"] .hall-photo { --photo-height: clamp(5rem, 11vw, 9.5rem); }
   [data-theme="listings"] .hall-photo figcaption { font: italic .85rem/1.3 var(--serif); }
   [data-theme="tickets"] header { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); }
-  [data-theme="tickets"] .hall-photo { grid-column: 2; grid-row: 1 / span 3; --hall-position: 64%; }
+  [data-theme="tickets"] .hall-photo { grid-column: 2; grid-row: 1 / span 3; }
   [data-theme="tickets"] .hall-photo::before { border-radius: 10px; }
 
   @media (max-width: 640px) {
     [data-theme="classic"] header { grid-template-columns: 1fr; }
-    [data-theme="classic"] .hall-photo { grid-column: 1; grid-row: 4; --photo-height: 4.6rem; margin-top: .65rem; --hall-position: 62%; }
+    [data-theme="classic"] .hall-photo { grid-column: 1; grid-row: 4; --photo-height: 4.6rem; margin-top: .65rem; }
     [data-theme="classic"] #classicFeature:not([hidden]) { margin-top: 0; gap: .4rem; }
     [data-theme="swiss"] header, [data-theme="tickets"] header { grid-template-columns: 1fr; padding-top: 1rem; }
     :is([data-theme="swiss"], [data-theme="tickets"]) .hall-photo { grid-column: 1; grid-row: 4; --photo-height: 4rem; margin-top: .75rem; }
@@ -1079,7 +1080,7 @@
   <p id="posterFeature" hidden></p>
   <div class="subtitle" id="subtitle">Loading…</div>
   <a class="planner-masthead-link" id="plannerMastheadLink" href="#concertFilters" hidden>Browse all dates ↓</a>
-  <figure class="hall-photo"><figcaption>Cover photograph · <span>Palau de la Música Catalana, Barcelona</span></figcaption></figure>
+  <figure class="hall-photo"><figcaption>Cover photograph · <span>Bulgaria Hall, Sofia</span></figcaption></figure>
   <section id="classicFeature" aria-labelledby="featureLabel featureTitle" hidden></section>
 </header>
 
@@ -1129,7 +1130,7 @@
   <div class="loading">Loading concerts…</div>
 </main>
 
-<footer>Curated from the artists’ own calendars and Bachtrack.<span> Masthead photograph (cropped): <a href="https://www.flickr.com/photos/54259492@N00/24132298738" target="_blank" rel="noopener">“Palau de la Musica Catalana”</a> by Tom Hilton, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</span></footer>
+<footer>Curated from the artists’ own calendars and Bachtrack.<span> Masthead photograph (cropped): <a href="https://unsplash.com/photos/people-watching-orchestra-p60mNTW5glI" target="_blank" rel="noopener">Manuel Nägeli</a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</span></footer>
 
 <script>
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
