@@ -1298,7 +1298,7 @@
       "date": "2027-01-13",
       "city": "Berlin",
       "country": "Germany",
-      "venue": "Staatsoper Unter den Linden",
+      "venue": "Philharmonie: Großer Saal",
       "program": "Staatskapelle Berlin / Christian Thielemann: Mendelssohn Violin Concerto in D minor",
       "pieces": [
         "Mendelssohn: Violin Concerto in D minor",
@@ -1308,7 +1308,7 @@
       ],
       "location_tag": "berlin",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
-      "detail_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour/13-01-2027-staatsoper-unter-den-linden-berlin-mendelssohn-violin-concerto-in-d-minor-1166599",
+      "detail_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour/13-01-2027-philharmonie-berlin-mendelssohn-violin-concerto-in-d-minor-1166599",
       "first_seen": "2026-08-31"
     },
     {
@@ -1698,7 +1698,7 @@
       "country": "Germany",
       "venue": "Schloss Oranienstein",
       "program": "Julia Fischer Quartett: Neujahrskonzert (New Year's concert) with Alexander Sitkovetsky, Nils Mönkemeyer, Benjamin Nyffenegger",
-      "pieces": "Programme not announced",
+      "pieces": "Composers only: Haydn, Dvorak",
       "location_tag": "germany",
       "source_url": "https://www.juliafischer.com/en/events",
       "instruments": [
