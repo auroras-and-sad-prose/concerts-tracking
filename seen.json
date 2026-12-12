@@ -4457,36 +4457,6 @@
         "violin"
       ],
       "first_seen": "2026-12-05"
-    },
-    {
-      "id": "fischer|2026-12-17|munich",
-      "artist": "Julia Fischer",
-      "date": "2026-12-17",
-      "city": "Munich",
-      "country": "Germany",
-      "venue": "Großer Konzertsaal, Hochschule für Musik und Theater München",
-      "program": "Streichertage (I)",
-      "pieces": "Programme not announced",
-      "instruments": null,
-      "location_tag": "germany",
-      "source_url": "https://www.juliafischer.com/en/events",
-      "detail_url": "https://hmtm.de/veranstaltungen/streichertage-i-2/",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "id": "fischer|2026-12-18|munich",
-      "artist": "Julia Fischer",
-      "date": "2026-12-18",
-      "city": "Munich",
-      "country": "Germany",
-      "venue": "Großer Konzertsaal, Hochschule für Musik und Theater München",
-      "program": "Streichertage (II)",
-      "pieces": "Programme not announced",
-      "instruments": null,
-      "location_tag": "germany",
-      "source_url": "https://www.juliafischer.com/en/events",
-      "detail_url": "https://hmtm.de/veranstaltungen/streichertage-ii-2/",
-      "first_seen": "2026-12-12"
     }
   ]
 }
