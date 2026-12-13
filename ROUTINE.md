@@ -32,7 +32,14 @@ following links out of it is how detail — and sometimes a concert — is found
 2. María Dueñas — https://www.mariaduenasviolin.com/en/calendar
 3. İlyun Bürkev — https://ilyunburkev.com/en/portfolio/concerts/
 4. Maya Oganyan — https://www.mayaoganyan.com/calendar
-5. Julia Fischer — https://www.juliafischer.com/en/events
+5. Julia Fischer — https://www.juliafischer.com/en/events (she teaches at
+   the Munich Hochschule, and her calendar also lists events there that
+   she directs rather than plays: the December 2026 "Streichertage" at the
+   Hochschule für Musik und Theater München name her under "Künstlerische
+   Gesamtleitung" and students and teachers as the performers. The runs of
+   2026-12-12 and 2026-12-13 recorded both dates and review withdrew them:
+   step 2's performer check, "Only a performance is a concert", rules them
+   out)
 6. Alice Sara Ott — https://www.alicesaraott.com/calendar (English dates
    such as `24 October 2026`; each entry carries a "Details & Tickets" or
    "Read more" link)
@@ -320,6 +327,18 @@ shown), `pieces` (per grounding rule 3), `instruments` (per grounding rule 7),
 and the `source_url` you found it on.
 Normalize dates to ISO `YYYY-MM-DD`; pages use mixed German/English formats
 (`16.3.2026`, `04. Juni 2026`, `Aug 3, 2026`).
+
+**Only a performance is a concert.** A row says the artist is on stage that
+night, so record an entry only when some page fetched for it bills them as
+performing: a soloist or instrument credit, a named role in the ensemble, or
+an entry plainly titled as their own recital or concert. An artist's calendar
+also lists what they direct, curate, teach or host, such as student concerts,
+masterclasses, festivals they lead, juries and talks. When the pages name them
+only as artistic director, curator, teacher, jury member or host, or name
+others as the performers, write no row, even though the calendar lists it.
+Name it in step 8 instead. Being named on the page with the right date passes
+step 5's corroboration check. It doesn't show that they play. If a later
+fetch bills them as performing, the entry becomes a row like any other.
 
 Also note, per entry, the URL of any link the listing attaches to that one
 concert — the event title link, "More info", "Tickets", or Bachtrack's "Read
