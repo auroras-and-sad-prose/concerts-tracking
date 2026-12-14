@@ -3595,12 +3595,14 @@
       "venue": "Royal Concert Hall",
       "program": null,
       "pieces": [
-        "Beethoven: Violin Concerto"
+        "Unsuk Chin: Subito con forza",
+        "Beethoven: Violin Concerto",
+        "Tchaikovsky: Symphony No. 4"
       ],
       "instruments": null,
       "location_tag": "europe",
       "source_url": "https://www.deutschegrammophon.com/en/artists/maria-duenas/on-tour",
-      "detail_url": null,
+      "detail_url": "https://philharmonia.co.uk/whats-on/nottingham-santtu-and-maria-duenas/",
       "first_seen": "2026-10-14"
     },
     {
