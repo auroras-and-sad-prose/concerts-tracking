@@ -1980,7 +1980,14 @@
       "country": "Germany",
       "venue": "Stadthalle Heidelberg",
       "program": "Julia Fischer",
-      "pieces": "Programme not announced",
+      "pieces": [
+        "George Fridrich Händel: Sonata for Violin and Piano No. 3 in F major, HWV 370",
+        "Ottorino Respighi: Sonata for Violin and Piano in B minor",
+        "Ludwig van Beethoven: Sonata for Piano and Violin No. 9 in A major, Op. 47 “Kreutzer”"
+      ],
+      "instruments": [
+        "violin"
+      ],
       "location_tag": "germany",
       "source_url": "https://www.juliafischer.com/en/events",
       "first_seen": "2026-09-06"
